@@ -1,6 +1,5 @@
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/A8E628KA51)
 # NixOS Config
-
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/A8E628KA51)
 # Table of Contents
 
 1. Overview
