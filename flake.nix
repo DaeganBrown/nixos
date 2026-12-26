@@ -76,8 +76,8 @@
         beanest = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
           modules = globalModules ++ [
-            ./options/capps-default.nix
-            ./hosts/capps/configuration.nix 
+            ./options/beanest-default.nix
+            ./hosts/beanest/configuration.nix 
             inputs.home-manager.nixosModules.default
             inputs.stylix.nixosModules.stylix
           ];

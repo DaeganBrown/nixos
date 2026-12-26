@@ -15,8 +15,8 @@
     # uh
     inputs.nvf.homeManagerModules.default
   ];
-  home.username = "spysi";
-  home.homeDirectory = "/home/spysi";
+  home.username = "beanest";
+  home.homeDirectory = "/home/beanest";
 
   home.stateVersion = "25.11"; # Please read the comment before changing.
 

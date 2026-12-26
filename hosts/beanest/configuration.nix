@@ -77,9 +77,9 @@
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.spysi = {
+  users.users.beanest = {
     isNormalUser = true;
-    description = "spysi";
+    description = "beanest";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [];
   };
@@ -89,7 +89,7 @@
     backupFileExtension = "backup";
     extraSpecialArgs = { inherit inputs; };
     users = {
-      "spysi" = import ./home.nix;
+      "beanest" = import ./home.nix;
     };
     sharedModules = [
       inputs.stylix.homeModules.stylix
