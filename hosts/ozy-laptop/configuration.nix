@@ -34,6 +34,7 @@
     allow 192.168.50.0/24
   '';
 };
+  networking.firewall.interfaces."wlp3s0".allowedUDPPorts = [ 14901 ];
   services.udev.packages = with pkgs; [ platformio-core.udev ];
   networking.firewall.allowedUDPPorts = [ 123 ];
   networking.firewall.trustedInterfaces = [ "enp2s0" ];
