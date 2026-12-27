@@ -5,6 +5,7 @@
     # Generics
     ../../modules/home-manager/generic/hyprland-core.nix
     ../../modules/home-manager/generic/hyprland-ctrls.nix
+    ../../modules/home-manager/generic/hyprland-1k.nix
     ../../modules/home-manager/generic/firefox.nix
     ../../modules/home-manager/generic/nvf.nix
     ../../modules/home-manager/spysi/git.nix
@@ -23,6 +24,7 @@
   home.packages = [
     pkgs.hello
     pkgs.git
+    pkgs.google-chrome
     # # You can also create simple shell scripts directly inside your
     # # configuration. For example, this adds a command 'my-hello' to your
     # # environment:
