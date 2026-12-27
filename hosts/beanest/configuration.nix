@@ -51,7 +51,7 @@
   # nvidia things
   services.xserver.videoDrivers = ["nvidia"];
   hardware.nvidia.modesetting.enable = true;
-  hardware.nvidia.open = true;
+  hardware.nvidia.open = false;
   # hardware.nvidia.prime.offload.enable = false;
   # hardware.nvidia.prime.sync.enable = false;
 
