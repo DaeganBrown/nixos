@@ -52,6 +52,7 @@
   services.xserver.videoDrivers = ["nvidia"];
   hardware.nvidia.modesetting.enable = true;
   hardware.nvidia.open = false;
+  hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
   # hardware.nvidia.prime.offload.enable = false;
   # hardware.nvidia.prime.sync.enable = false;
 
