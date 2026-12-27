@@ -81,7 +81,9 @@
     isNormalUser = true;
     description = "beanest";
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [];
+    packages = with pkgs; [
+      google-chrome
+    ];
   };
   
   # home manager 
