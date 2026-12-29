@@ -3,7 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
-    # ../../profiles/desktop.nix
+    ../../profiles/desktop.nix
   ];
 
 
@@ -12,13 +12,15 @@
 
   custom = {
     boot.loader = "systemd-boot";
-    # display = {
-    #   width = 3840;
-    #   height = 2160;
-    #   scale = 2.0;
-    # };
-
-    # gpu.vendor = [ "amd" ];
+    theme = "minimal";
+    locale.timeZone = "America/Chicago";
+    gpu.vendor = [ "amd" ];
+    monitors."HDMI-A-1" = {
+      width = 3840;
+      height = 2160;
+      scale = 2.0;
+      position = "0x0";
+    };
 
     users = {
       ozy = {
