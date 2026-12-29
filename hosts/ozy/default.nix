@@ -13,6 +13,8 @@
   custom = {
     boot.loader = "systemd-boot";
     theme = "minimal";
+    # The flake calls this machine "ozy", not its hostname
+    tools.rebuild.target = "ozy";
     locale.timeZone = "America/Chicago";
     gpu.vendor = [ "amd" ];
     monitors."HDMI-A-1" = {

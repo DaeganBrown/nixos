@@ -16,8 +16,10 @@
     ./nix.nix
     ./nix-ld.nix
     ./packages.nix
+    ./stylix.nix
     ./tailscale.nix
     ./theme.nix
+    ./tools
     ./users.nix
   ];
 }

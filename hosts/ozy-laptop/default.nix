@@ -43,7 +43,7 @@
 
   custom = {
     boot.loader = "systemd-boot";
-    theme = "minimal";
+    theme = "tron-legacy";
     locale.timeZone = "America/Chicago";
     gpu.vendor = [ "amd" ];
     monitors."eDP-1" = {

@@ -2,6 +2,12 @@
 let
   cfg = config.custom.greeter;
 in {
+  options.custom.greeterColors = lib.mkOption {
+    type = lib.types.nullOr lib.types.str;
+    default = null;
+    description = "Color string for tuigreet --theme.";
+  };
+
   options.custom.greeter = lib.mkOption {
     type = lib.types.nullOr (lib.types.enum [ "tuigreet" ]);
     default = null;
@@ -12,7 +18,10 @@ in {
     services.greetd = {
       enable = true;
       settings.default_session.command =
-        "${lib.getExe pkgs.tuigreet} --time --asterisks --cmd start-hyprland";
+        "${lib.getExe pkgs.tuigreet} --time --asterisks"
+        + lib.optionalString (config.custom.greeterColors != null)
+          " --theme ${lib.escapeShellArg config.custom.greeterColors}"
+        + " --cmd start-hyprland";
     };
 
     # Keep boot messages from drawing over the login screen

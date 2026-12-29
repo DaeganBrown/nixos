@@ -2,7 +2,7 @@
 let
   cfg = config.custom.nvf;
 in {
-  imports = [ inputs.nvf.homeManagerModules.default ];
+  imports = [ inputs.nvf.homeModules.default ];
 
   options.custom.nvf.enable = lib.mkEnableOption "Neovim through nvf";
 

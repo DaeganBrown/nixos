@@ -11,6 +11,7 @@ in
     locale = on;
     networking = on;
     packages = on;
+    tools = on;
     tailscale = on;
   };
 
