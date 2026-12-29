@@ -1,14 +1,12 @@
-{ config, lib, pkgs, inputs, ... }:
+{ config, lib, pkgs, ... }:
 let
   cfg = config.custom.hyprland;
 in {
   options.custom.hyprland.enable = lib.mkEnableOption "Hyprland session";
 
   config = lib.mkIf cfg.enable {
-    programs.hyprland = {
-      enable = true;
-      package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-    };
+    # From nixpkgs, so Hyprland and the graphics drivers use the same Mesa
+    programs.hyprland.enable = true;
     security.wrappers.Hyprland.enable = false;
     # Without this hyprlock cannot check the password
     security.pam.services.hyprlock = { };
