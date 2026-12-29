@@ -16,9 +16,12 @@
     ./nix.nix
     ./nix-ld.nix
     ./packages.nix
+    ./printing.nix
+    ./steam.nix
     ./stylix.nix
     ./tailscale.nix
     ./theme.nix
+    ./thunar.nix
     ./tools
     ./users.nix
   ];

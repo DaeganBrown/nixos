@@ -13,6 +13,7 @@ in
     packages = on;
     tools = on;
     tailscale = on;
+    thunar = on;
   };
 
   # Home-side switches for every user on a desktop machine
@@ -23,6 +24,7 @@ in
         hyprland = on;
         kitty = on;
         mako = on;
+        screenshots = on;
         waybar = on;
       };
     }

@@ -13,6 +13,15 @@
     starship.enable = true;
     zen.enable = true;
     xdg.enable = true;
+
+    dev.enable = true;
+    discord.enable = true;
+    embedded.enable = true;
+    firefox.enable = true;
+    godot.enable = true;
+    media.enable = true;
+    obsidian.enable = true;
+    xbox.enable = true;
     hyprland.wallpaper = lib.mkDefault ../wallpaper/tron-car-landscape.jpg;
   };
 

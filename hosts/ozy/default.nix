@@ -13,6 +13,7 @@
   custom = {
     boot.loader = "systemd-boot";
     theme = "minimal";
+    steam.enable = true;
     # The flake calls this machine "ozy", not its hostname
     tools.rebuild.target = "ozy";
     locale.timeZone = "America/Chicago";
@@ -34,4 +35,6 @@
       };
     };
   };
+
+  home-manager.users.ozy.custom.prismlauncher.enable = true;
 }

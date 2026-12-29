@@ -39,6 +39,10 @@ in
         match.class = "zen-beta";
         opaque = true;
       }
+      {
+        match.class = "thunar";
+        opacity = "0.85 0.85";
+      }
     ];
   };
 }

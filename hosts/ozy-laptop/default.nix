@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   imports = [
@@ -69,13 +69,29 @@
   custom.nix-ld.enable = true;
 
   custom.docker.enable = true;
+  custom.printing.enable = true;
+  custom.steam.enable = true;
   custom.ethernet-mdr = {
     enable = true;
     interface = "enp2s0";
   };
 
   home-manager.users.ozy = {
-    custom.betaflight.enable = true;
+    custom = {
+      betaflight.enable = true;
+      blender.enable = true;
+      edgetx.enable = true;
+      orca-slicer.enable = true;
+      signal.enable = true;
+      yazi.enable = true;
+      media.ffmpeg = pkgs.ffmpeg-full;
+    };
+
+    home.packages = [
+      pkgs.android-tools
+      pkgs.distrobox
+      inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.glab
+    ];
     custom.hyprland.wallpaper = ../../wallpaper/tron-red-bike.jpg;
 
     # Work shell setup
