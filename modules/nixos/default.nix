@@ -5,6 +5,8 @@
     ./audio.nix
     ./boot.nix
     ./display.nix
+    ./docker.nix
+    ./ethernet-mdr.nix
     ./fonts.nix
     ./graphics.nix
     ./greeter.nix
@@ -12,6 +14,7 @@
     ./locale.nix
     ./networking.nix
     ./nix.nix
+    ./nix-ld.nix
     ./packages.nix
     ./tailscale.nix
     ./theme.nix

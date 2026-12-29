@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   custom = {
@@ -9,7 +9,11 @@
       signingKey = "~/.ssh/id_ed25519";
     };
     nvf.enable = true;
-    hyprland.wallpaper = ../wallpaper/tron-car-landscape.jpg;
+    bash.enable = true;
+    starship.enable = true;
+    zen.enable = true;
+    xdg.enable = true;
+    hyprland.wallpaper = lib.mkDefault ../wallpaper/tron-car-landscape.jpg;
   };
 
   home.packages = with pkgs; [
@@ -17,6 +21,7 @@
       commandLineArgs = "--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations";
     })
     vscode
+    claude-code
   ];
 
   home.stateVersion = "26.05";

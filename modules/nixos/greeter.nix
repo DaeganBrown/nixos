@@ -14,5 +14,16 @@ in {
       settings.default_session.command =
         "${lib.getExe pkgs.tuigreet} --time --asterisks --cmd start-hyprland";
     };
+
+    # Keep boot messages from drawing over the login screen
+    systemd.services.greetd.serviceConfig = {
+      Type = "idle";
+      StandardInput = "tty";
+      StandardOutput = "tty";
+      StandardError = "journal";
+      TTYReset = true;
+      TTYVHangup = true;
+      TTYVTDisallocate = true;
+    };
   };
 }

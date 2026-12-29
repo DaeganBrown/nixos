@@ -48,6 +48,29 @@ in {
           }
         ];
 
+        keymaps =
+          let
+            dirs = [ "h" "j" "k" "l" ];
+            split = mode: prefix: d: {
+              inherit mode;
+              key = "<C-${d}>";
+              action = "${prefix}<C-w>${d}";
+              silent = true;
+              desc = "Move to ${d} split";
+            };
+          in
+          map (split "n" "") dirs
+          ++ map (split "t" "<C-\\><C-n>") dirs
+          ++ [
+            {
+              mode = "t";
+              key = "<Esc>";
+              action = "<C-\\><C-n>";
+              silent = true;
+              desc = "Leave terminal mode";
+            }
+          ];
+
         statusline.lualine.enable = true;
         telescope.enable = true;
         autocomplete.nvim-cmp.enable = true;
