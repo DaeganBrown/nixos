@@ -64,3 +64,8 @@
 #battery.critical {
   color: @base08;
 }
+
+/* Workspaces */
+#workspaces button {
+  color: @base05;
+}

@@ -75,8 +75,7 @@ in
         tooltip = false;
       };
       "custom/menu" = {
-        format = "󰅃";
-        rotate = 90;
+        format = "󰅁";
         tooltip = false;
       };
       #================#
