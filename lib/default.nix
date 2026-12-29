@@ -22,6 +22,8 @@ in
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
+            # Rename files in the way instead of failing the switch
+            backupFileExtension = "backup";
             extraSpecialArgs = { inherit inputs; };
             sharedModules = [ ../modules/home ];
           };

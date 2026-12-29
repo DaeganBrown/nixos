@@ -23,6 +23,7 @@
     ./theme.nix
     ./thunar.nix
     ./tools
+    ./udev.nix
     ./users.nix
   ];
 }

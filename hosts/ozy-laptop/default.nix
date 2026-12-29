@@ -26,21 +26,6 @@
     trustedInterfaces = [ "enp2s0" ];
     interfaces."wlp3s0".allowedUDPPorts = [ 14901 ];
   };
-  services.udev.packages = [ pkgs.platformio-core.udev ];
-
-  # Flight controller USB access, for members of dialout
-  services.udev.extraRules = ''
-    # DFU bootloader mode (STM32)
-    SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", MODE="0664", GROUP="dialout", TAG+="uaccess"
-
-    # DFU bootloader mode (AT32 / Artery MCUs)
-    SUBSYSTEM=="usb", ATTRS{idVendor}=="2e3c", ATTRS{idProduct}=="df11", MODE="0664", GROUP="dialout", TAG+="uaccess"
-
-    # Normal runtime mode (STM32 CDC/VCP - covers most FCs)
-    SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", MODE="0664", GROUP="dialout", TAG+="uaccess",ENV{ID_MM_DEVICE_IGNORE}="1"
-    SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", MODE="0664", GROUP="dialout", TAG+="uaccess",ENV{ID_MM_DEVICE_IGNORE}="1"
-  '';
-
   custom = {
     boot.loader = "systemd-boot";
     theme = "tron-legacy";
@@ -69,6 +54,10 @@
   custom.nix-ld.enable = true;
 
   custom.docker.enable = true;
+  custom.udev = {
+    betaflight.enable = true;
+    platformio.enable = true;
+  };
   custom.printing.enable = true;
   custom.steam.enable = true;
   custom.ethernet-mdr = {
