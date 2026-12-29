@@ -12,7 +12,8 @@
 
   custom = {
     boot.loader = "systemd-boot";
-    theme = "minimal";
+    theme = "tron-legacy";
+    tron-legacy.fontSize = 10;
     steam.enable = true;
     # The flake calls this machine "ozy", not its hostname
     tools.rebuild.target = "ozy";
