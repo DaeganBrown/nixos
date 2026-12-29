@@ -13,6 +13,7 @@
     ./networking.nix
     ./nix.nix
     ./packages.nix
+    ./tailscale.nix
     ./theme.nix
     ./users.nix
   ];

@@ -11,6 +11,7 @@ in
     locale = on;
     networking = on;
     packages = on;
+    tailscale = on;
   };
 
   # Home-side switches for every user on a desktop machine
