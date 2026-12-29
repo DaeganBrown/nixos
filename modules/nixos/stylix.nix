@@ -18,11 +18,26 @@ in {
           "gtk"
           "kitty"
           "mako"
-          "nvf"
           "qt"
           "waybar"
         ] (_: { enable = lib.mkDefault true; });
       }
+      # Stylix's own nvf target still sets the deprecated vim.theme options
+      ({ config, ... }: {
+        programs.nvf.settings.vim = {
+          theme = {
+            enable = true;
+            default = "base16";
+            themes.base16 = {
+              enable = true;
+              setupOpts = lib.filterAttrs
+                (name: _: builtins.match "base0[0-9A-F]" name != null)
+                config.lib.stylix.colors.withHashtag;
+            };
+          };
+          statusline.lualine.setupOpts.options.theme = "base16";
+        };
+      })
     ];
   };
 }
