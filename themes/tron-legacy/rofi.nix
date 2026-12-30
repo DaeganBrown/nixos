@@ -18,6 +18,9 @@ in {
       background-color: transparent;
       text-color: ${c.base05};
       highlight: ${c.base0A};
+      foreground: ${c.base05};
+      accent: ${c.base0D};
+      background-full: ${c.base00}F2;
     }
 
     window {

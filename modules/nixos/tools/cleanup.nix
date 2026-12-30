@@ -12,40 +12,111 @@ let
     fi
   '';
 
+  # accent, foreground and background-full come from the theme's rofi config
+  theme = pkgs.writeText "nixos-cleanup.rasi" ''
+    window { width: 55%; background-color: @background-full; }
+    mainbox { children: [ "message", "body" ]; spacing: 8px; padding: 12px; }
+    body { orientation: horizontal; spacing: 12px; children: [ "listview", "actions" ]; }
+    listview { columns: 1; lines: 11; fixed-height: true; scrollbar: true; }
+    body, listview, actions { background-color: transparent; }
+    element-icon { enabled: false; }
+    element-text { tab-stops: [ 4em, 13em, 20em ]; }
+    actions {
+      orientation: vertical;
+      expand: false;
+      spacing: 8px;
+      children: [ "button-marked", "button-7", "button-14", "button-30", "button-keep5", "button-keep10", "button-collect" ];
+    }
+    button-marked, button-7, button-14, button-30, button-keep5, button-keep10, button-collect {
+      expand: false;
+      padding: 8px 16px;
+      border: 1px;
+      border-color: @accent;
+      background-color: transparent;
+      background-image: none;
+      text-color: @foreground;
+      cursor: pointer;
+    }
+    button-marked {
+      str: "Delete marked";
+      action: "kb-custom-1";
+    }
+    button-7 {
+      str: "Delete over 7 days";
+      action: "kb-custom-2";
+    }
+    button-14 {
+      str: "Delete over 14 days";
+      action: "kb-custom-3";
+    }
+    button-30 {
+      str: "Delete over 30 days";
+      action: "kb-custom-4";
+    }
+    button-keep5 {
+      str: "Keep only newest 5";
+      action: "kb-custom-5";
+    }
+    button-keep10 {
+      str: "Keep only newest 10";
+      action: "kb-custom-6";
+    }
+    button-collect {
+      str: "Free disk space";
+      action: "kb-custom-7";
+    }
+  '';
+
   menu = pkgs.writeShellScriptBin "nixos-cleanup-menu" ''
     jq=${lib.getExe pkgs.jq}
 
     pick() {
-      menu-select "$1" -theme-str 'window { width: 40%; } listview { lines: 10; }' "''${@:2}"
+      menu-select "$1" -theme-str 'window { width: 30%; }'
     }
 
     as_root() {
       SUDO_ASKPASS="$(command -v menu-password)" sudo -A ${apply} "$@" 2>&1
     }
 
-    generations() {
-      nixos-rebuild list-generations --json | $jq -r 'sort_by(-.generation)[] | "\(.generation)\t\(.date)"'
-    }
+    # Read once per round: nixos-rebuild list-generations takes seconds
+    load() {
+      local current booted today name stamp target number days age version mark
+      current=$(readlink -f ${profile})
+      booted=$(readlink -f /run/booted-system)
+      today=$(date -d today\ 00:00 +%s)
+      order=() rows=() stamps=() keep=()
 
-    protected() {
-      local target
-      target=$(readlink -f ${profile}-"$1"-link)
-      [ "$target" = "$(readlink -f ${profile})" ] || [ "$target" = "$(readlink -f /run/booted-system)" ]
-    }
+      while IFS=$'\t' read -r name stamp target; do
+        number=''${name#system-}
+        number=''${number%-link}
+        stamp=''${stamp%.*}
 
-    describe() {
-      local target version mark
-      target=$(readlink -f ${profile}-"$1"-link)
-      version=$(sed 's/.*nixos-system-[a-z-]*-\(v[0-9]\)/\1/; s/.*nixos-system-//' <<< "$target")
-      mark=
-      [ "$target" = "$(readlink -f /run/booted-system)" ] && mark="  (booted)"
-      [ "$target" = "$(readlink -f ${profile})" ] && mark="  (current)"
-      printf '%s  %s  %s%s\n' "$1" "$2" "$version" "$mark"
+        days=$(( (today - stamp + 86399) / 86400 ))
+        case $days in
+          0) age=today ;;
+          1) age=yesterday ;;
+          *) age="$days days ago" ;;
+        esac
+
+        version=''${target##*nixos-system-}
+        [[ $version =~ -(v[0-9][0-9.]*)- ]] && version=''${BASH_REMATCH[1]}
+
+        mark=
+        [ "$target" = "$booted" ] && mark="(booted)"
+        [ "$target" = "$current" ] && mark="(current)"
+        [ -n "$mark" ] && keep[number]=1
+
+        order+=("$number")
+        stamps[number]=$stamp
+        rows[number]="$number"$'\t'"$age"$'\t'"$version"$'\t'"$mark"
+      done < <(find "$(dirname ${profile})" -maxdepth 1 -name 'system-*-link' \
+        -printf '%f\t%T@\t%l\n' | sort -t- -k2,2nr)
     }
 
     list() {
-      generations | while IFS=$'\t' read -r number date; do
-        describe "$number" "$date"
+      local number
+      for number in "''${order[@]}"; do
+        printf '%s\n' "''${rows[number]}"
       done
     }
 
@@ -60,7 +131,7 @@ let
     remove() {
       local numbers=() number
       for number in "$@"; do
-        protected "$number" || numbers+=("$number")
+        [ -n "''${keep[number]}" ] || numbers+=("$number")
       done
 
       if [ "''${#numbers[@]}" -eq 0 ]; then
@@ -68,12 +139,14 @@ let
         return
       fi
 
-      local shown="''${numbers[*]}"
-      if [ "''${#numbers[@]}" -gt 10 ]; then
-        shown="between $(printf '%s\n' "''${numbers[@]}" | sort -n | head -n 1) and $(printf '%s\n' "''${numbers[@]}" | sort -n | tail -n 1)"
-      fi
+      local question="Delete ''${#numbers[@]} generation(s)?"
+      for number in "''${numbers[@]:0:10}"; do
+        question+=$'\n'"''${rows[number]//$'\t'/  }"
+      done
+      [ "''${#numbers[@]}" -gt 10 ] &&
+        question+=$'\n'"and $(( ''${#numbers[@]} - 10 )) more, the oldest being ''${numbers[-1]}"
 
-      answer=$(printf 'No\nYes, delete\n' | pick "Delete ''${#numbers[@]} generation(s): $shown?")
+      answer=$(printf 'No\nYes, delete\n' | pick "$question")
       [ "$answer" = "Yes, delete" ] || return 0
 
       if output=$(as_root "''${numbers[@]}"); then
@@ -84,24 +157,37 @@ let
     }
 
     older_than() {
-      local cutoff
-      cutoff=$(date -d "$1 days ago" +%s)
-      generations | while IFS=$'\t' read -r number date; do
-        [ "$(date -d "$date" +%s)" -lt "$cutoff" ] && echo "$number"
+      local cutoff=$(( EPOCHSECONDS - $1 * 86400 )) number
+      for number in "''${order[@]}"; do
+        [ "''${stamps[number]}" -lt "$cutoff" ] && echo "$number"
       done
     }
 
-    case $(printf '%s\n' "View" "Keep last 5" "Keep last 10" "Older than 7 days" \
-      "Older than 14 days" "Older than 30 days" "Pick" "Collect garbage" | pick "Generations") in
-      "View") list | pick "Generations" > /dev/null ;;
-      "Keep last 5") remove $(generations | tail -n +6 | cut -f1) ;;
-      "Keep last 10") remove $(generations | tail -n +11 | cut -f1) ;;
-      "Older than 7 days") remove $(older_than 7) ;;
-      "Older than 14 days") remove $(older_than 14) ;;
-      "Older than 30 days") remove $(older_than 30) ;;
-      "Pick") remove $(list | pick "Shift+Enter marks several" -multi-select | cut -d' ' -f1) ;;
-      "Collect garbage") collect ;;
-    esac
+    newest_excluded() {
+      printf '%s\n' "''${order[@]:$1}"
+    }
+
+    declare -a order rows stamps keep
+    # A click or Enter marks a row; each button exits with its own code
+    while true; do
+      load
+      marked=$(list | rofi -dmenu -multi-select -no-custom -no-hover-select \
+        -me-select-entry "" -me-accept-entry "" -me-accept-custom MousePrimary \
+        -kb-accept-entry "" -kb-accept-alt "Return,KP_Enter,Shift+Return" \
+        -mesg "NixOS generations. Mark rows to delete them, Esc closes." \
+        -theme-str "$(cat ${theme})")
+      case $? in
+        10) remove $(cut -f1 <<< "$marked") ;;
+        11) remove $(older_than 7) ;;
+        12) remove $(older_than 14) ;;
+        13) remove $(older_than 30) ;;
+        14) remove $(newest_excluded 5) ;;
+        15) remove $(newest_excluded 10) ;;
+        16) collect ;;
+        0) ;;
+        *) break ;;
+      esac
+    done
   '';
 in {
   config = lib.mkIf config.custom.tools.enable {
