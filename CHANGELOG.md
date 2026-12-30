@@ -1,3 +1,12 @@
+## v1.2.0 - 2026-12-30
+
+### Features
+- Made wallpaper folder not follow theme name
+
+### Fixes
+- Version fix, using wrong tool
+
+
 ## v1.1.0 - 2026-12-30
 
 ### Features
