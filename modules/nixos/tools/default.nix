@@ -1,5 +1,6 @@
 { lib, ... }: {
   imports = [
+    ./cleanup.nix
     ./generations.nix
     ./rebuild.nix
   ];

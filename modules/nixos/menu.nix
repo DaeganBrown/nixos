@@ -5,7 +5,8 @@ let
   select = ''
     rofi -dmenu -i -mesg "$1" \
       -theme-str 'mainbox { children: [ "message", "inputbar", "listview" ]; }' \
-      -theme-str 'window { width: 20%; } listview { columns: 1; lines: 3; }'
+      -theme-str 'window { width: 20%; } listview { columns: 1; lines: 3; }' \
+      "''${@:2}"
   '';
 
   password = ''
