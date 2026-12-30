@@ -1,7 +1,9 @@
 #!/bin/bash
 
 # variables
-uptime="$(uptime -p | sed -e 's/up //g')"
+read -r seconds _ < /proc/uptime
+seconds=${seconds%.*}
+uptime="$((seconds / 86400))d $((seconds % 86400 / 3600))h $((seconds % 3600 / 60))m"
 shutdown='󰐥'
 reboot='󰜉'
 suspend='󰤄'

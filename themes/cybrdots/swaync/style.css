@@ -103,7 +103,7 @@
 .control-center {
 	margin: var(--gap);
 	padding: var(--gap2);
-	background-color: @tr0;
+	background-color: @panel;
 	border: 1px solid @re0;
 	color: @re0;
 }

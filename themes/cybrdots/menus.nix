@@ -78,7 +78,7 @@ in {
     style =
       lib.concatStrings (lib.mapAttrsToList
         (name: value: "@define-color ${name} #${value};\n")
-        (c // { gr0tr = "${c.gr0}40"; tr0 = "${c.no0}0d"; }))
+        (c // { gr0tr = "${c.gr0}40"; tr0 = "${c.no0}0d"; panel = "${c.no0}d9"; }))
       + render.file ./swaync/style.css;
   };
 }
