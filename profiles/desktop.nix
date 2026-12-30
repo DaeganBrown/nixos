@@ -20,11 +20,12 @@ in
   home-manager.sharedModules = [
     {
       custom = {
-        fuzzel = on;
+        rofi = on;
         hyprland = on;
         kitty = on;
         mako = on;
         screenshots = on;
+        wallpaper = on;
         waybar = on;
       };
     }

@@ -8,7 +8,6 @@
         package = pkgs.nerd-fonts.jetbrains-mono;
         name = "JetBrainsMono Nerd Font";
       };
-      wallpaper = ../../wallpaper/tron-car-landscape.jpg;
       terminalOpacity = 0.3;
     };
     custom.greeterColors = "container=black;border=cyan;title=lightwhite;greet=blue;text=white;time=cyan;prompt=cyan;input=lightwhite;action=lightblack;button=red";

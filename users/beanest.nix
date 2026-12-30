@@ -19,7 +19,6 @@
     firefox.enable = true;
     media.enable = true;
     vivaldi.enable = true;
-    hyprland.wallpaper = lib.mkDefault ../wallpaper/ds1-firelink-shrine.jpg;
   };
 
   programs.git.settings.pull.rebase = false;

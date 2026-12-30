@@ -19,7 +19,6 @@
     obsidian.enable = true;
     vivaldi.enable = true;
     vscode.enable = true;
-    hyprland.wallpaper = lib.mkDefault ../wallpaper/tron-red-bike.jpg;
   };
 
   programs.git.settings.pull.rebase = false;

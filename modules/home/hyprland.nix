@@ -20,12 +20,6 @@ in {
   options.custom.hyprland = {
     enable = lib.mkEnableOption "Hyprland user config";
 
-    wallpaper = lib.mkOption {
-      type = lib.types.nullOr lib.types.path;
-      default = null;
-      description = "Image set at login. Null sets none.";
-    };
-
     lockCommand = lib.mkOption {
       type = lib.types.str;
       default = "hyprlock";
@@ -35,7 +29,6 @@ in {
 
   config = lib.mkIf cfg.enable {
     programs.hyprlock.enable = lib.mkDefault true;
-    home.packages = lib.optional (cfg.wallpaper != null) pkgs.awww;
 
     wayland.windowManager.hyprland = {
       enable = true;
@@ -63,17 +56,6 @@ in {
             force_default_wallpaper = 0;
           };
           input.touchpad.natural_scroll = true;
-        };
-
-        on = lib.mkIf (cfg.wallpaper != null) {
-          _args = [
-            "hyprland.start"
-            (lua ''
-              function()
-                hl.exec_cmd("sleep 0.5 && awww-daemon")
-                hl.exec_cmd(${toLua "sleep 1 && awww img ${cfg.wallpaper}"})
-              end'')
-          ];
         };
 
         bind = [

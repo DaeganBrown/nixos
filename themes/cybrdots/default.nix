@@ -28,11 +28,6 @@ in {
         description = "Font for the bar, menus and terminal.";
       };
     };
-    wallpaper = lib.mkOption {
-      type = lib.types.nullOr lib.types.path;
-      default = null;
-      description = "One image. Null rotates ~/media/wallpapers/cybrdots.";
-    };
     terminalOpacity = lib.mkOption {
       type = lib.types.float;
       default = 0.0;
@@ -43,7 +38,6 @@ in {
   config = lib.mkIf cfg.enable {
     custom.greeter = lib.mkDefault "tuigreet";
     custom.greeterColors = lib.mkDefault "container=black;border=red;title=red;greet=red;text=gray;time=cyan;prompt=red;input=white;action=darkgray;button=green";
-    custom.menu.backend = "rofi";
 
     # Gives the login screen's color names the palette's values
     console.colors = [

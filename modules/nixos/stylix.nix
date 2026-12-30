@@ -19,7 +19,6 @@ in {
     home-manager.sharedModules = [
       {
         stylix.targets = lib.genAttrs [
-          "fuzzel"
           "gtk"
           "kitty"
           "mako"

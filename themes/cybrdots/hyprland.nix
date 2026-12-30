@@ -18,8 +18,6 @@ let
   };
 in {
   custom.hyprland = {
-    # hyprpaper sets the wallpaper under this theme
-    wallpaper = null;
     lockCommand = "hyprctl dispatch 'hl.dsp.exit()'";
   };
   programs.hyprlock.enable = false;

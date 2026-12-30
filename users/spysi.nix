@@ -19,7 +19,6 @@
     firefox.enable = true;
     media.enable = true;
     vivaldi.enable = true;
-    hyprland.wallpaper = lib.mkDefault ../wallpaper/tron-blue-bike.jpg;
   };
 
   programs.git.settings.pull.rebase = false;

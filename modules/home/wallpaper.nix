@@ -1,0 +1,45 @@
+# Wallpapers are picked while running, so changing one needs no rebuild
+{ config, lib, pkgs, osConfig, ... }:
+let
+  theme = if osConfig.custom.theme == null then "default" else osConfig.custom.theme;
+  dir = "${config.home.homeDirectory}/media/wallpapers/${theme}";
+
+  lua = lib.generators.mkLuaInline;
+in {
+  options.custom.wallpaper.enable = lib.mkEnableOption "wallpaper picker on SUPER+W";
+
+  config = lib.mkIf config.custom.wallpaper.enable {
+    # The daemon shows the last picked image again when it starts
+    services.awww.enable = true;
+
+    home.activation.wallpaperDir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run mkdir -p "${dir}"
+    '';
+
+    home.packages = [
+      (pkgs.writeShellScriptBin "wallpaper-menu" ''
+        dir=${lib.escapeShellArg dir}
+
+        images=$(find -L "$dir" -maxdepth 1 -type f \
+          \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' \) \
+          -printf '%f\n' | sort)
+
+        if [ -z "$images" ]; then
+          ${pkgs.libnotify}/bin/notify-send "No wallpapers" "Put images in $dir"
+          exit 0
+        fi
+
+        choice=$(while read -r name; do
+          printf '%s\0icon\x1f%s/%s\n' "$name" "$dir" "$name"
+        done <<< "$images" | menu-images)
+
+        # Sets every monitor
+        [ -n "$choice" ] && awww img "$dir/$choice"
+      '')
+    ];
+
+    wayland.windowManager.hyprland.settings.bind = [
+      { _args = [ "SUPER + W" (lua ''hl.dsp.exec_cmd("wallpaper-menu")'') ]; }
+    ];
+  };
+}

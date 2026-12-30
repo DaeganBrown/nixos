@@ -55,6 +55,7 @@
       ./waybar.nix
       ./scripts.nix
       ./hyprland.nix
+      ./rofi.nix
     ];
   };
 }

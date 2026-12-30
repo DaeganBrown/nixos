@@ -27,5 +27,6 @@
     ./tools
     ./udev.nix
     ./users.nix
+    ./version.nix
   ];
 }

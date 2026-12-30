@@ -12,10 +12,8 @@
     ./dev.nix
     ./embedded.nix
     ./firefox.nix
-    ./fuzzel.nix
     ./git.nix
     ./hyprland.nix
-    ./hyprpaper.nix
     ./kitty.nix
     ./mako.nix
     ./media.nix
@@ -28,6 +26,7 @@
     ./starship.nix
     ./swaync.nix
     ./thunar.nix
+    ./wallpaper.nix
     ./waybar.nix
     ./web-apps.nix
     ./xdg.nix

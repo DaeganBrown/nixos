@@ -16,7 +16,6 @@ in {
     bat = on;
     broot = on;
     cava = on;
-    hyprpaper = on;
     micro = on;
     newsboat = on;
     nvtop = on;
@@ -27,21 +26,6 @@ in {
   stylix.targets = {
     kitty.enable = false;
     waybar.enable = false;
-  };
-
-  services.hyprpaper.settings = {
-    splash = false;
-    wallpaper = [
-      {
-        monitor = "";
-        path =
-          if cfg.wallpaper != null then "${cfg.wallpaper}"
-          else "${config.home.homeDirectory}/media/wallpapers/cybrdots";
-        fit_mode = "cover";
-        # Seconds between wallpapers
-        timeout = 600;
-      }
-    ];
   };
 
   programs.kitty = {

@@ -27,9 +27,7 @@ let
       config.wayland.windowManager.hyprland.settings.bind);
 in {
   custom = {
-    fuzzel.enable = false;
     mako.enable = false;
-    rofi.enable = true;
     swaync.enable = true;
     cliphist.enable = true;
   };

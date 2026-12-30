@@ -24,7 +24,6 @@
     vivaldi.enable = true;
     vscode.enable = true;
     xbox.enable = true;
-    hyprland.wallpaper = lib.mkDefault ../wallpaper/tron-car-landscape.jpg;
   };
 
   home.packages = [

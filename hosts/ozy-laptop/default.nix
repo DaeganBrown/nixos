@@ -80,7 +80,6 @@
       pkgs.distrobox
       inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.glab
     ];
-    custom.hyprland.wallpaper = ../../wallpaper/tron-red-bike.jpg;
 
     # Work shell setup
     programs.bash.initExtra = ''
