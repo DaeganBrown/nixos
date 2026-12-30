@@ -57,6 +57,10 @@
       ./hyprland.nix
       ./rofi.nix
       { gtk.theme.name = lib.mkForce "adw-gtk3-dark"; }
+      ({ config, lib, ... }: {
+        custom.wallpaper.dir =
+          lib.mkDefault "${config.home.homeDirectory}/media/wallpapers/tron";
+      })
     ];
   };
 }

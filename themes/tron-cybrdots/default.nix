@@ -10,6 +10,12 @@
       };
       terminalOpacity = 0.3;
     };
+    home-manager.sharedModules = [
+      ({ config, lib, ... }: {
+        custom.wallpaper.dir =
+          lib.mkDefault "${config.home.homeDirectory}/media/wallpapers/tron";
+      })
+    ];
     custom.greeterColors = "container=black;border=cyan;title=lightwhite;greet=blue;text=white;time=cyan;prompt=cyan;input=lightwhite;action=lightblack;button=red";
   };
 }

@@ -80,6 +80,10 @@ in {
       ./hyprland.nix
       ./menus.nix
       ./waybar.nix
+      ({ config, lib, ... }: {
+        custom.wallpaper.dir =
+          lib.mkOverride 1100 "${config.home.homeDirectory}/media/wallpapers/cybrdots";
+      })
     ];
   };
 }

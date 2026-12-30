@@ -1,12 +1,19 @@
 # Wallpapers are picked while running, so changing one needs no rebuild
-{ config, lib, pkgs, osConfig, ... }:
+{ config, lib, pkgs, ... }:
 let
-  theme = if osConfig.custom.theme == null then "default" else osConfig.custom.theme;
-  dir = "${config.home.homeDirectory}/media/wallpapers/${theme}";
+  inherit (config.custom.wallpaper) dir;
 
   lua = lib.generators.mkLuaInline;
 in {
-  options.custom.wallpaper.enable = lib.mkEnableOption "wallpaper picker on SUPER+W";
+  options.custom.wallpaper = {
+    enable = lib.mkEnableOption "wallpaper picker on SUPER+W";
+    dir = lib.mkOption {
+      type = lib.types.str;
+      default = "${config.home.homeDirectory}/media/wallpapers";
+      defaultText = lib.literalExpression ''"~/media/wallpapers"'';
+      description = "Folder the picker lists images from.";
+    };
+  };
 
   config = lib.mkIf config.custom.wallpaper.enable {
     # The daemon shows the last picked image again when it starts
