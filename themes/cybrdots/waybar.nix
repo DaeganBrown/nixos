@@ -71,7 +71,8 @@ in {
     settings = [ mainBar ] ++ lib.optional twoBars secondBar;
     style =
       lib.concatStrings (lib.mapAttrsToList
-        (name: value: "@define-color ${name} #${value};\n") c)
+        (name: value: "@define-color ${name} #${value};\n")
+        (removeAttrs c [ "accent256" ]))
       + render.file ./waybar/style.css;
   };
 
