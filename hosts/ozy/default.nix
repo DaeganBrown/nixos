@@ -36,5 +36,11 @@
     };
   };
 
+  custom.ruview = {
+    enable = true;
+    espSources = [ "192.168.1.0/24" ];
+    tailnetName = "ozy-pc.turtle-tilapia.ts.net";
+  };
+
   home-manager.users.ozy.custom.prismlauncher.enable = true;
 }

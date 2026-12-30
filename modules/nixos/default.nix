@@ -19,6 +19,7 @@
     ./nix-ld.nix
     ./packages.nix
     ./printing.nix
+    ./ruview.nix
     ./steam.nix
     ./stylix.nix
     ./tailscale.nix
