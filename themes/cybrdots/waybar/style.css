@@ -375,3 +375,17 @@ window#waybar.hidden {
 	color: @re0;
 	background-color: @re2;
 }
+
+
+/* === CENTER BALANCE === */
+
+/* Equal widths on both sides keep the middle of the bar in the middle */
+#clock.date,
+#clock.time {
+	min-width: 90px;
+}
+
+#custom-rebuild,
+#custom-notifications {
+	min-width: 24px;
+}

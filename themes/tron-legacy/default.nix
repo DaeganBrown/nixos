@@ -56,6 +56,7 @@
       ./scripts.nix
       ./hyprland.nix
       ./rofi.nix
+      { gtk.theme.name = lib.mkForce "adw-gtk3-dark"; }
     ];
   };
 }

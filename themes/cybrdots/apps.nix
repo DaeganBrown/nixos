@@ -28,6 +28,8 @@ in {
     waybar.enable = false;
   };
 
+  gtk.theme.name = lib.mkForce "adw-gtk3-dark";
+
   programs.kitty = {
     font = {
       inherit (cfg.font) name;
