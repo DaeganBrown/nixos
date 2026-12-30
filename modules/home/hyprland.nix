@@ -25,10 +25,16 @@ in {
       default = null;
       description = "Image set at login. Null sets none.";
     };
+
+    lockCommand = lib.mkOption {
+      type = lib.types.str;
+      default = "hyprlock";
+      description = "What SUPER+L runs.";
+    };
   };
 
   config = lib.mkIf cfg.enable {
-    programs.hyprlock.enable = true;
+    programs.hyprlock.enable = lib.mkDefault true;
     home.packages = lib.optional (cfg.wallpaper != null) pkgs.awww;
 
     wayland.windowManager.hyprland = {
@@ -72,9 +78,9 @@ in {
 
         bind = [
           (exec "SUPER + RETURN" "kitty")
-          (exec "SUPER + S" "fuzzel")
+          (exec "SUPER + S" "menu-launch")
           (exec "SUPER + E" "thunar")
-          (exec "SUPER + L" "hyprlock")
+          (exec "SUPER + L" cfg.lockCommand)
           (bind "SUPER + V" ''hl.dsp.window.float({ action = "toggle" })'')
           (bind "SUPER + D" "hl.dsp.window.close()")
           (bind "SUPER + F" "hl.dsp.window.fullscreen()")

@@ -1,0 +1,125 @@
+# Terminal, editor and command-line tools
+{ config, lib, pkgs, ... }:
+let
+  c = import ./palette.nix;
+  on = { enable = lib.mkDefault true; };
+
+  starship = lib.importTOML ./apps/starship.toml;
+in {
+  custom = {
+    bat = on;
+    broot = on;
+    cava = on;
+    hyprpaper = on;
+    micro = on;
+    newsboat = on;
+    nvtop = on;
+    yazi = on;
+  };
+
+  # These have their own colors here
+  stylix.targets = {
+    kitty.enable = false;
+    waybar.enable = false;
+  };
+
+  services.hyprpaper.settings = {
+    splash = false;
+    wallpaper = [
+      {
+        monitor = "";
+        path = "${config.home.homeDirectory}/media/wallpapers/cybrdots";
+        fit_mode = "cover";
+        # Seconds between wallpapers
+        timeout = 600;
+      }
+    ];
+  };
+
+  programs.kitty = {
+    font = {
+      name = "GeistMono Nerd Font";
+      size = 11;
+    };
+    extraConfig = builtins.readFile ./apps/kitty.conf;
+    settings = {
+      window_padding_width = 12;
+      tab_bar_edge = "bottom";
+      tab_bar_style = "powerline";
+      tab_powerline_style = "slanted";
+      tab_bar_min_tabs = 2;
+      cursor_trail = 1;
+      cursor_trail_decay = "0.1 0.2";
+      cursor_trail_start_threshold = 4;
+      confirm_os_window_close = 0;
+    };
+    keybindings."ctrl+alt+enter" = "launch --cwd=current";
+  };
+
+  programs.nvf.settings.vim = {
+    theme.enable = false;
+    additionalRuntimePaths = [ ./nvim ];
+    luaConfigPost = "vim.cmd.colorscheme('cybrcore')";
+  };
+
+  programs.starship.settings = starship // {
+    palette = "cybr_ship";
+    palettes.cybr_ship = lib.mapAttrs (_: color: "#${color}") {
+      inherit (c) no0 no1 re0 re2 gr0 gr2 ye0 ye2 bl0 bl2 cy0 cy2 wh0 wh2 me0 me2 or0 or2;
+      pu0 = c.vi0;
+      pu2 = c.vi2;
+    };
+  };
+
+  programs.bat = {
+    themes.cybrcore = {
+      src = ./apps;
+      file = "cybrcore.tmTheme";
+    };
+    config.theme = "cybrcore";
+  };
+
+  programs.btop = {
+    enable = true;
+    # The system module installs the build with GPU support
+    package = null;
+    settings.color_theme = "cybrcore";
+    themes.cybrcore = builtins.readFile ./apps/btop.theme;
+  };
+
+  programs.cava.settings.color = {
+    gradient = 1;
+    gradient_color_1 = "'#${c.re1}'";
+    gradient_color_2 = "'#${c.re0}'";
+    gradient_color_3 = "'#${c.or0}'";
+  };
+
+  programs.broot.settings.skin = lib.importJSON ./apps/broot-skin.json;
+
+  programs.micro.settings.colorscheme = "cybrcore";
+
+  programs.newsboat.extraConfig = builtins.readFile ./apps/newsboat.conf;
+
+  programs.fzf.colors = lib.mapAttrs (_: color: "#${color}") {
+    fg = c.re0;
+    "fg+" = c.re0;
+    "bg+" = c.re2;
+    hl = c.cy0;
+    "hl+" = c.ye0;
+    info = c.bl0;
+    marker = c.cy0;
+    prompt = c.cy0;
+    spinner = c.bl0;
+    pointer = c.re0;
+    header = c.me0;
+    border = c.re1;
+    label = "ffffff";
+    query = c.cy0;
+  } // { bg = "-1"; };
+
+  xdg.configFile = {
+    "micro/colorschemes/cybrcore.micro".source = ./apps/cybrcore.micro;
+    "yazi/theme.toml".source = ./apps/yazi.toml;
+    "fastfetch/config.jsonc".source = ./apps/fastfetch.jsonc;
+  };
+}

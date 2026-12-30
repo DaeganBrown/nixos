@@ -2,11 +2,6 @@
 let
   cfg = config.custom.tools.rebuild;
   notify = "${pkgs.libnotify}/bin/notify-send";
-
-  # Lets sudo ask for the password in a fuzzel box
-  askpass = pkgs.writeShellScript "fuzzel-askpass" ''
-    fuzzel --dmenu --password --prompt-only "sudo password: "
-  '';
 in {
   options.custom.tools.rebuild.target = lib.mkOption {
     type = lib.types.str;
@@ -38,7 +33,7 @@ in {
         ${notify} -t 1000 "Rebuilding ($SUBCMD)..."
 
         LOG="''${XDG_RUNTIME_DIR:-/tmp}/nixos-rebuild.log"
-        if SUDO_ASKPASS=${askpass} refresh-nix-config "$SUBCMD" >"$LOG" 2>&1; then
+        if SUDO_ASKPASS="$(command -v menu-password)" refresh-nix-config "$SUBCMD" >"$LOG" 2>&1; then
           ${notify} -t 5000 "Successfully Built!"
         else
           ${notify} -u critical "Rebuild Failed" "nixos-rebuild $SUBCMD failed, see $LOG"
@@ -46,29 +41,7 @@ in {
       '')
 
       (pkgs.writeShellScriptBin "nixos-rebuild-menu" ''
-        SCREEN_W=$(${pkgs.wlr-randr}/bin/wlr-randr 2>/dev/null \
-          | grep -oP '\d+x\d+' | head -1 | cut -dx -f1)
-
-        if [ -z "$SCREEN_W" ]; then
-          SCREEN_W=1920
-        fi
-
-        if [ "$SCREEN_W" -ge 3840 ]; then
-          WIDTH=40; LINES=6; FONT_SIZE=14
-        elif [ "$SCREEN_W" -ge 2560 ]; then
-          WIDTH=32; LINES=5; FONT_SIZE=12
-        else
-          WIDTH=24; LINES=4; FONT_SIZE=11
-        fi
-
-        CHOICE=$(printf "⬡  SWITCH\n⬡  TEST\n⬡  BOOT" \
-          | fuzzel --dmenu \
-            --prompt "SYSTEM ❯  " \
-            --width "$WIDTH" \
-            --lines "$LINES" \
-            --font "monospace:size=$FONT_SIZE" \
-            --inner-pad 12 \
-            --line-height 28)
+        CHOICE=$(printf "⬡  SWITCH\n⬡  TEST\n⬡  BOOT" | menu-select SYSTEM)
 
         case "$CHOICE" in
           *SWITCH*) refresh-nix-config-button switch ;;

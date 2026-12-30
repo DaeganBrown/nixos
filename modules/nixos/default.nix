@@ -12,6 +12,7 @@
     ./greeter.nix
     ./hyprland.nix
     ./locale.nix
+    ./menu.nix
     ./networking.nix
     ./nix.nix
     ./nix-ld.nix

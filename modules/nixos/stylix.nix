@@ -4,6 +4,11 @@ let
 in {
   # Themes set the palette, fonts, opacity and icons through stylix.*
   options.custom.stylix.enable = lib.mkEnableOption "Stylix styling";
+  options.custom.stylix.nvf = lib.mkOption {
+    type = lib.types.bool;
+    default = true;
+    description = "Color Neovim from the Stylix palette.";
+  };
 
   config = lib.mkIf cfg.enable {
     stylix = {
@@ -22,6 +27,7 @@ in {
           "waybar"
         ] (_: { enable = lib.mkDefault true; });
       }
+    ] ++ lib.optional cfg.nvf
       # Stylix's own nvf target still sets the deprecated vim.theme options
       ({ config, ... }: {
         programs.nvf.settings.vim = {
@@ -37,7 +43,6 @@ in {
           };
           statusline.lualine.setupOpts.options.theme = "base16";
         };
-      })
-    ];
+      });
   };
 }

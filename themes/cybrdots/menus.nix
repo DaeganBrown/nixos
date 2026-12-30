@@ -1,0 +1,87 @@
+# Rofi, its menus, and notifications
+{ config, lib, pkgs, ... }:
+let
+  c = import ./palette.nix;
+
+  script = pkgs.writeShellScriptBin;
+
+  # The key list is read from the binds themselves, so it cannot fall behind
+  tidy = text:
+    lib.concatStrings (lib.filter lib.isString
+      (builtins.split "/nix/store/[^ \"]*/bin/" text));
+  describe = bind:
+    let
+      keys = builtins.elemAt bind._args 0;
+      action = tidy (builtins.elemAt bind._args 1).expr;
+      command = builtins.match "hl\\.dsp\\.exec_cmd\\(\"(.*)\"\\)" action;
+    in
+    "${lib.replaceStrings
+        (map (n: "code:${toString (n + 9)}") (lib.range 1 9))
+        (map toString (lib.range 1 9))
+        keys}\t${
+      if command != null then builtins.head command
+      else lib.removePrefix "hl.dsp." action}";
+  keybinds = pkgs.writeText "keybinds"
+    (lib.concatMapStringsSep "\n" describe
+      config.wayland.windowManager.hyprland.settings.bind);
+in {
+  custom = {
+    fuzzel.enable = false;
+    mako.enable = false;
+    rofi.enable = true;
+    swaync.enable = true;
+    cliphist.enable = true;
+  };
+
+  home.packages = [
+    (script "rofi-powermenu" (builtins.readFile ./scripts/powermenu.sh))
+
+    (script "rofi-screenshot" ''
+      DIR=${lib.escapeShellArg config.custom.screenshots.dir}
+      HYPRSHOT=${lib.getExe pkgs.hyprshot}
+      SATTY=${lib.getExe pkgs.satty}
+      ${builtins.readFile ./scripts/screenshot.sh}
+    '')
+
+    (script "rofi-clipboard" ''
+      selection=$(cliphist list | while read -r id rest; do
+        printf '%s\0display\x1f%s\n' "$id" "$rest"
+      done | rofi -dmenu -theme "$HOME/.config/rofi/scripts/clipboard/style.rasi")
+
+      [ -z "$selection" ] && exit 0
+      cliphist decode "$selection" | wl-copy
+    '')
+
+    (script "rofi-keybinds" ''
+      rofi -dmenu -i -theme-str 'window { width: 50%; } listview { columns: 1; lines: 15; }' \
+        < ${keybinds} > /dev/null
+    '')
+  ];
+
+  xdg.configFile = lib.listToAttrs (map (file: {
+    name = "rofi/${file}";
+    value.source = ./rofi + "/${file}";
+  }) [
+    "config.rasi"
+    "style.rasi"
+    "launcher.rasi"
+    "scripts/powermenu/style.rasi"
+    "scripts/clipboard/style.rasi"
+    "scripts/screenshot/style.rasi"
+    "scripts/screenshot/selection-style.rasi"
+  ]) // {
+    "rofi/theme/cybrcore.rasi".text =
+      lib.replaceStrings [ "#030408" "#F24848" "#331215" ]
+        [ "#${c.no0}" "#${c.re0}" "#${c.re2}" ]
+        (builtins.readFile ./rofi/theme/cybrcore.rasi);
+  };
+
+  services.swaync = {
+    settings = lib.importJSON ./swaync/config.json;
+    style =
+      lib.concatStrings (lib.mapAttrsToList
+        (name: value: "@define-color ${name} #${value};\n")
+        (c // { gr0tr = "${c.gr0}40"; tr0 = "${c.no0}0d"; }))
+      + builtins.readFile ./swaync/style.css;
+  };
+}

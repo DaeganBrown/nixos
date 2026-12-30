@@ -22,6 +22,13 @@ in {
   options.custom.screenshots.enable =
     lib.mkEnableOption "screenshot keys and screen capture permissions";
 
+  options.custom.screenshots.dir = lib.mkOption {
+    type = lib.types.str;
+    default = dir;
+    readOnly = true;
+    description = "Where screenshots are saved.";
+  };
+
   config = lib.mkIf cfg.enable {
     home.packages = [ pkgs.hyprshot pkgs.satty ];
 
