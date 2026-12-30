@@ -14,6 +14,12 @@
       ({ config, lib, ... }: {
         custom.wallpaper.dir =
           lib.mkDefault "${config.home.homeDirectory}/media/wallpapers/tron";
+        custom.wallpaper.transition = lib.mapAttrs (_: lib.mkDefault) {
+          type = "wipe";
+          angle = 30;
+          duration = 1.2;
+          fps = 60;
+        };
       })
     ];
     custom.greeterColors = "container=black;border=cyan;title=lightwhite;greet=blue;text=white;time=cyan;prompt=cyan;input=lightwhite;action=lightblack;button=red";

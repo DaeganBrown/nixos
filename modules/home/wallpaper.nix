@@ -3,6 +3,10 @@
 let
   inherit (config.custom.wallpaper) dir;
 
+  transition = lib.escapeShellArgs (lib.concatLists (lib.mapAttrsToList
+    (name: value: [ "--transition-${name}" (toString value) ])
+    config.custom.wallpaper.transition));
+
   lua = lib.generators.mkLuaInline;
 in {
   options.custom.wallpaper = {
@@ -12,6 +16,12 @@ in {
       default = "${config.home.homeDirectory}/media/wallpapers";
       defaultText = lib.literalExpression ''"~/media/wallpapers"'';
       description = "Folder the picker lists images from.";
+    };
+    transition = lib.mkOption {
+      type = with lib.types; attrsOf (oneOf [ str int float ]);
+      default = { };
+      example = { type = "grow"; duration = 1; fps = 60; };
+      description = "awww's --transition-* flags, named without the prefix.";
     };
   };
 
@@ -41,7 +51,7 @@ in {
         done <<< "$images" | menu-images)
 
         # Sets every monitor
-        [ -n "$choice" ] && awww img "$dir/$choice"
+        [ -n "$choice" ] && awww img ${transition} "$dir/$choice"
       '')
     ];
 
