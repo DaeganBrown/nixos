@@ -9,6 +9,9 @@
 
   system.stateVersion = "26.05";
 
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
+
   custom = {
     boot.loader = "systemd-boot";
     theme = "tron-legacy";

@@ -7,7 +7,7 @@ in {
   config = lib.mkIf cfg.enable {
     programs.starship = {
       enable = true;
-      settings.add_newline = lib.mkDefault false;
+      settings.add_newline = lib.mkDefault true;
     };
   };
 }

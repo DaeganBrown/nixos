@@ -24,7 +24,11 @@ in {
         + " --cmd start-hyprland";
     };
 
-    # Keep boot messages from drawing over the login screen
+    services.journald.settings.Journal = {
+      ForwardToConsole = true;
+      TTYPath = "/dev/tty12";
+    };
+
     systemd.services.greetd.serviceConfig = {
       Type = "idle";
       StandardInput = "tty";
