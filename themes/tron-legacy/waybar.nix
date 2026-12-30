@@ -1,4 +1,4 @@
-{ pkgs, config, ... }:
+{ pkgs, config, osConfig, ... }:
 
 let
   browser = "zen-beta";
@@ -13,7 +13,7 @@ in
     };
     settings.mainBar = {
       layer = "top";
-      position = "top";
+      position = osConfig.custom.tron-legacy.barPosition;
       mod = "dock";
       margin-left = 10;
       margin-right = 10;

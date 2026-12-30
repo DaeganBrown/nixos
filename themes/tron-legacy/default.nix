@@ -9,6 +9,12 @@ in
     description = "Terminal and desktop font size under this theme.";
   };
 
+  options.custom.tron-legacy.barPosition = lib.mkOption {
+    type = lib.types.enum [ "top" "bottom" ];
+    default = "top";
+    description = "Screen edge the bar sits on.";
+  };
+
   config = lib.mkIf (config.custom.theme == "tron-legacy") {
     custom.greeter = lib.mkDefault "tuigreet";
     custom.greeterColors = lib.mkDefault "container=black;border=cyan;title=lightwhite;greet=blue;text=white;time=cyan;prompt=cyan;input=lightwhite;action=lightblack;button=red";

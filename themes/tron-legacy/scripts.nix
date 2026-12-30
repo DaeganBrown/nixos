@@ -46,28 +46,5 @@
         echo "{\"text\": \"$text\", \"class\": \"$active_player\"}"
       fi
     '')
-
-    (pkgs.writeShellScriptBin "countdown" ''
-      target="2027-05-29 00:00:00"
-
-      date=${pkgs.coreutils}/bin/date
-      now=$($date +%s)
-      end=$($date -d "$target" +%s)
-      diff=$((end - now))
-
-      if [ "$diff" -le 0 ]; then
-        printf '{"text": "🎉", "tooltip": "The day has arrived", "class": "done"}\n'
-        exit 0
-      fi
-
-      d=$((diff / 86400))
-      h=$(( (diff % 86400) / 3600 ))
-      m=$(( (diff % 3600) / 60 ))
-      s=$((diff % 60))
-      pretty=$($date -d "$target" '+%A, %B %-d %Y')
-
-      printf '{"text": "%dd %02dh %02dm %02ds", "tooltip": "%s", "class": "counting"}\n' \
-        "$d" "$h" "$m" "$s" "$pretty"
-    '')
   ];
 }

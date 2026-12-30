@@ -6,7 +6,6 @@
     ../../profiles/laptop.nix
   ];
 
-  networking.hostName = "ozy-laptop";
   networking.nameservers = [ "1.1.1.1" "8.8.8.8" ];
   system.stateVersion = "26.05";
 

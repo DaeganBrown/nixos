@@ -16,6 +16,7 @@ in
         ../hosts/${hostname}
         ../modules/nixos
         { nixpkgs.overlays = overlays; }
+        { networking.hostName = nixpkgs.lib.mkDefault hostname; }
         home-manager.nixosModules.home-manager
         stylix.nixosModules.stylix
         {

@@ -9,6 +9,10 @@ let
     orca-slicer = pkgs.orca-slicer;
     prismlauncher = pkgs.prismlauncher;
     signal = pkgs.signal-desktop;
+    vivaldi = pkgs.vivaldi.override {
+      commandLineArgs = "--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations";
+    };
+    vscode = pkgs.vscode;
   };
 in {
   options.custom = lib.mapAttrs (name: _: {
