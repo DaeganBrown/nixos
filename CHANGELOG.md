@@ -1,3 +1,13 @@
+## v1.3.0 - 2026-12-30
+
+### Features
+- RuView Module
+- Wallpaper swap style is an option
+
+### Fixes
+- Cybdrots theme now shows ssh on starship
+
+
 ## v1.2.0 - 2026-12-30
 
 ### Features
