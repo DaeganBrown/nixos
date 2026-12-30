@@ -200,5 +200,11 @@
 		"tooltip": false,
 		"interval": 2,
 		"on-click": "toggle-popup popup-nvtop kitty --class popup-nvtop nvtop"
+	},
+	"custom/rebuild": {
+		"format": "",
+		"tooltip-format": "Left: rebuild menu | Right: quick switch",
+		"on-click": "nixos-rebuild-menu",
+		"on-click-right": "refresh-nix-config-button switch"
 	}
 }

@@ -24,11 +24,13 @@ let
   mainBar = bar ({
     modules-center = [
       "custom/arrow-right-no1"
+      "custom/rebuild"
       "clock#date"
       "custom/arrow-right-gr0"
       "custom/music"
       "custom/arrow-left-gr0"
       "clock#time"
+      "custom/notifications"
       "custom/arrow-left-no1"
     ];
     modules-right = [

@@ -40,6 +40,7 @@ window#waybar.hidden {
 #custom-gpu-usage,
 #custom-wf-recorder,
 #custom-updates,
+#custom-rebuild,
 #custom-notifications,
 #pulseaudio,
 #network,
@@ -361,4 +362,16 @@ window#waybar.hidden {
 	background-color: @re0;
 	padding: 0 32px;
 	border: none;
+}
+
+/* === REBUILD === */
+
+#custom-rebuild {
+	color: @re0;
+	background-color: @no1;
+}
+
+#custom-rebuild:hover {
+	color: @re0;
+	background-color: @re2;
 }
