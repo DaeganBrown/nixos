@@ -4,6 +4,7 @@
   imports = [
     ./apps.nix
     ./bash.nix
+    ./browser.nix
     ./dev.nix
     ./embedded.nix
     ./firefox.nix

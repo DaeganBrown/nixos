@@ -36,7 +36,7 @@ in
         border_size = 0;
       }
       {
-        match.class = "zen-beta";
+        match.class = config.custom.browser.class;
         opaque = true;
       }
       {

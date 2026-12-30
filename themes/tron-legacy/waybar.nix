@@ -1,7 +1,7 @@
 { pkgs, config, osConfig, ... }:
 
 let
-  browser = "zen-beta";
+  browser = config.custom.browser;
 in
 {
   home.packages = [ pkgs.networkmanager_dmenu ];
@@ -96,9 +96,9 @@ in
       };
       "custom/browser" = {
         format = "  ";
-        on-click = "open-or-focus ${browser} ${browser}";
+        on-click = "open-or-focus ${browser.command} ${browser.class}";
         tooltip = true;
-        tooltip-format = browser;
+        tooltip-format = browser.command;
       };
       "custom/discord" = {
         format = "  ";

@@ -37,6 +37,7 @@
         #=========================================================#
         # Users
         #=========================================================#
+        beanest       = mkHost { hostname = "beanest";      };
         capps         = mkHost { hostname = "capps";        };
         capps-laptop  = mkHost { hostname = "capps-laptop"; };
         ozy           = mkHost { hostname = "ozy";          };
