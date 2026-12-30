@@ -83,7 +83,7 @@ configuration {
 
   // Misc setting
   terminal: "rofi-sensible-terminal";
-  sort: false;
+  sort: true;
   threads: 0;
   click-to-exit: true;
 
