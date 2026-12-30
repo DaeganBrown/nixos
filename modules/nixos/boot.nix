@@ -48,8 +48,8 @@ in {
       };
       assertions = [
         {
-          assertion = cfg.grubDevice;
-          message = "custom.boot.grubDevice must be set when custom.noot.loader is grub-bios";
+          assertion = cfg.grubDevice != null;
+          message = "custom.boot.grubDevice must be set when custom.boot.loader is grub-bios";
         }
       ];
     })
