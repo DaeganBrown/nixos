@@ -1,6 +1,13 @@
-{ config, pkgs, inputs, ... }:
-{ 
-  services.tailscale.enable = true;
-  services.tailscale.package = inputs.nixpkgs-unstable.legacyPackages.${pkgs.system}.tailscale;
-  networking.firewall.allowedUDPPorts = [ config.services.tailscale.port ];
+{ config, lib, ... }:
+let
+  cfg = config.custom.tailscale;
+in {
+  options.custom.tailscale.enable = lib.mkEnableOption "Tailscale";
+
+  config = lib.mkIf cfg.enable {
+    services.tailscale = {
+      enable = true;
+      openFirewall = true;
+    };
+  };
 }

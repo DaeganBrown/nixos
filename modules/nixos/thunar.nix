@@ -1,21 +1,24 @@
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
+let
+  cfg = config.custom.thunar;
+in {
+  options.custom.thunar.enable = lib.mkEnableOption "Thunar file manager";
 
-{
-  programs = {
-    thunar = {
+  config = lib.mkIf cfg.enable {
+    programs.thunar = {
       enable = true;
-      plugins = with pkgs ; [
+      plugins = with pkgs; [
         thunar-archive-plugin
         thunar-volman
       ];
     };
-    xfconf.enable = true;
-  };
-  services = {
-    gvfs.enable = true;
-    tumbler.enable = true;
-  };
-  xdg.mime.defaultApplications = {
-    "inode/directory" = "thunar.desktop";
+    programs.xfconf.enable = true;
+    # The archive plugin needs an archive manager to call
+    environment.systemPackages = [ pkgs.file-roller ];
+
+    services.gvfs.enable = true;
+    services.tumbler.enable = true;
+
+    xdg.mime.defaultApplications."inode/directory" = "thunar.desktop";
   };
 }

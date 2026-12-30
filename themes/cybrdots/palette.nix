@@ -1,0 +1,20 @@
+# Their hypr/colors.lua, without the leading #
+{
+  no0 = "030408"; no1 = "05070D"; no2 = "0A0E1A";
+  re0 = "F24848"; re1 = "631F21"; re2 = "331215";
+  gr0 = "30F291"; gr1 = "15633F"; gr2 = "0C3423";
+  ye0 = "F2D230"; ye1 = "635618"; ye2 = "332D10";
+  bl0 = "3061F2"; bl1 = "152966"; bl2 = "0C1737";
+  vi0 = "A130F2"; vi1 = "421666"; vi2 = "230D37";
+  cy0 = "29BECC"; cy1 = "124E56"; cy2 = "0B292F";
+  wh0 = "898D99"; wh1 = "393B42"; wh2 = "1E2025";
+  me0 = "4D5A80"; me1 = "212638"; me2 = "0D1120";
+  or0 = "F26118"; or1 = "63290E"; or2 = "33170B";
+  pi0 = "F230B2"; pi1 = "63164C"; pi2 = "330D2A";
+  # Errors and removals, additions, and the menus' highlight
+  err0 = "F24848"; err1 = "631F21";
+  ok0 = "30F291"; ok1 = "15633F";
+  hover = "F75049";
+  # The accent for apps that only take 256-color names
+  accent256 = "red";
+}
