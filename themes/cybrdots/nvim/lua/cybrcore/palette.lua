@@ -48,6 +48,7 @@ return {
 	fg  = "#F24848", --(re0)
 	bg  = "#030408", --(no0)
 	sel = "#0D1120", --(re0)
+	visual = "#631F21", --(re1)
 	menu = nil,
 -- BLACK
   	no0 = "#030408",
