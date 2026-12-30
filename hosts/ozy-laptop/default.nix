@@ -27,7 +27,7 @@
   };
   custom = {
     boot.loader = "systemd-boot";
-    theme = "tron-legacy";
+    theme = "tron-cybrdots";
     locale.timeZone = "America/Chicago";
     gpu.vendor = [ "amd" ];
     monitors."eDP-1" = {
