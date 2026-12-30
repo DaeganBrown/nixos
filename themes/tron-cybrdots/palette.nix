@@ -15,4 +15,5 @@
   err0 = "ff4f4f"; err1 = "662020";
   ok0 = "4fffb0"; ok1 = "1f6646";
   hover = "7fcfff";
+  accent256 = "color117";
 }

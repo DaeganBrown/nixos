@@ -58,7 +58,7 @@ Sources are in `~/new-nixos`. Delete a line if you no longer want the feature.
 - [x] Rebuild button on the bar
 - [ ] Swap mako for swaync, with `SUPER+N` for the notification list (after cybrdots)
 - [ ] Fish module, to try out
-- [ ] Rebuild button on the cybrdots bar, once the theme works
+- [x] Rebuild button on the cybrdots bar
 
 ## Other hosts
 

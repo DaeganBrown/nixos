@@ -15,4 +15,6 @@
   err0 = "F24848"; err1 = "631F21";
   ok0 = "30F291"; ok1 = "15633F";
   hover = "F75049";
+  # The accent for apps that only take 256-color names
+  accent256 = "red";
 }

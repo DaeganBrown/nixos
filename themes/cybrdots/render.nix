@@ -3,7 +3,7 @@
 let
   original = import ./palette.nix;
   marked = [ "err0" "err1" "ok0" "ok1" ];
-  names = lib.subtractLists marked (lib.attrNames original);
+  names = lib.subtractLists (marked ++ [ "accent256" ]) (lib.attrNames original);
 
   from =
     lib.concatMap (n: [ "#${original.${n}}" "#${lib.toLower original.${n}}" ]) names

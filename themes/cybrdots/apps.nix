@@ -6,6 +6,10 @@ let
   cfg = osConfig.custom.cybrdots;
   render = import ./render.nix { inherit lib cfg; };
 
+  # Some files call the accent "red", which the terminal keeps for errors
+  rgb = color: map (i: toString (lib.fromHexString (builtins.substring i 2 color))) [ 0 2 4 ];
+  accentRgb = lib.concatStringsSep ";" (rgb c.re0);
+
   starship = lib.importTOML ./apps/starship.toml;
 in {
   custom = {
@@ -99,11 +103,16 @@ in {
     gradient_color_3 = "'#${c.or0}'";
   };
 
-  programs.broot.settings.skin = lib.importJSON ./apps/broot-skin.json;
+  programs.broot.settings.skin = lib.mapAttrs
+    (_: lib.replaceStrings [ "ansi(1)" "ansi(9)" ]
+      [ "rgb(${lib.concatStringsSep ", " (rgb c.re0)})" "rgb(${lib.concatStringsSep ", " (rgb c.re1)})" ])
+    (lib.importJSON ./apps/broot-skin.json);
 
   programs.micro.settings.colorscheme = "cybrcore";
 
-  programs.newsboat.extraConfig = builtins.readFile ./apps/newsboat.conf;
+  programs.newsboat.extraConfig =
+    lib.replaceStrings [ " red" ] [ " ${c.accent256}" ]
+      (builtins.readFile ./apps/newsboat.conf);
 
   programs.fzf.colors = lib.mapAttrs (_: color: "#${color}") {
     fg = c.re0;
@@ -124,7 +133,11 @@ in {
 
   xdg.configFile = {
     "micro/colorschemes/cybrcore.micro".text = render.file ./apps/cybrcore.micro;
-    "yazi/theme.toml".text = render.file ./apps/yazi.toml;
-    "fastfetch/config.jsonc".source = ./apps/fastfetch.jsonc;
+    "yazi/theme.toml".text =
+      lib.replaceStrings [ "\"red\"" "\"lightred\"" ] [ "\"#${c.re0}\"" "\"#${c.re1}\"" ]
+        (render.file ./apps/yazi.toml);
+    "fastfetch/config.jsonc".text =
+      lib.replaceStrings [ "\"red\"" "{#31}" ] [ "\"#${c.re0}\"" "{#38;2;${accentRgb}}" ]
+        (builtins.readFile ./apps/fastfetch.jsonc);
   };
 }
