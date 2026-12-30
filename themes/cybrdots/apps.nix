@@ -22,7 +22,7 @@ in {
     yazi = on;
   };
 
-  # These have their own colors here
+  # Colored by this theme's own files
   stylix.targets = {
     kitty.enable = false;
     waybar.enable = false;

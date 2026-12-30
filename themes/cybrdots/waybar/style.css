@@ -15,10 +15,18 @@ window#waybar.hidden {
 	opacity: 0;
 }
 
+tooltip {
+	background-color: @no1;
+	border: 1px solid @re0;
+	border-radius: 0;
+}
+
+tooltip label {
+	color: @re0;
+	padding: 4px 6px;
+}
 
 
-
-#custom-updates,
 #custom-music,
 #custom-arch,
 #workspaces,
@@ -31,22 +39,15 @@ window#waybar.hidden {
 }
 
 
-
-
 #tray,
-#custom-brightness,
 #language,
-#bluetooth,
-#custom-gpu-usage,
-#custom-wf-recorder,
-#custom-updates,
 #custom-rebuild,
 #custom-notifications,
+#custom-drawer,
 #pulseaudio,
 #network,
 #cpu,
 #memory,
-#temperature,
 #custom-temp-cpu,
 #custom-temp-gpu,
 #battery,
@@ -54,8 +55,6 @@ window#waybar.hidden {
 	padding: 0 16px;
 	min-width: 15px;
 }
-
-
 
 
 #custom-arrow-left-no1 {
@@ -105,20 +104,16 @@ window#waybar.hidden {
 }
 
 
-
-
 #custom-arch {
 	color: @no0;
 	background-color: @re0;
 	font-weight: bold;
 }
 
-#custom-arch:hover {
+box:hover > #custom-arch {
 	color: @no0;
-	background-color: @gr0;
+	background-color: shade(@re0, 0.75);
 }
-
-
 
 
 #workspaces {
@@ -140,10 +135,6 @@ window#waybar.hidden {
 	font-size: 15px;
 	padding: 0 10px;
 	color: @re0;
-}
-
-#workspaces button.active label {
-	color: @gr0;
 }
 
 #workspaces button:hover {
@@ -171,7 +162,6 @@ window#waybar.hidden {
 }
 
 
-
 #clock.time,
 #clock.date {
 	color: @re0;
@@ -186,11 +176,8 @@ window#waybar.hidden {
 }
 
 
-
-
 #cpu,
 #memory,
-#temperature,
 #custom-temp-cpu,
 #custom-temp-gpu {
 	color: @re0;
@@ -205,16 +192,13 @@ window#waybar.hidden {
 
 #cpu:hover,
 #memory:hover,
-#temperature:hover,
-#custom-temp-cpu:hover,
-#custom-temp-gpu:hover,
+box:hover > #custom-temp-cpu,
+box:hover > #custom-temp-gpu,
 #custom-temp-cpu.critical,
-#custom-temp-gpu.critical:hover {
+box:hover > #custom-temp-gpu.critical {
 	color: @re0;
 	background-color: @re2;
 }
-
-
 
 
 #network {
@@ -253,8 +237,6 @@ window#waybar.hidden {
 }
 
 
-
-
 #custom-music {
 	background-color: @gr0;
 	color: @no0;
@@ -263,15 +245,13 @@ window#waybar.hidden {
 }
 
 
-
-
 #custom-notifications {
 	background-color: @no1;
 	color: @re1;
 	font-size: 20px;
 }
 
-#custom-notifications:hover {
+box:hover > #custom-notifications {
 	color: @re0;
 	background-color: @re1;
 }
@@ -280,81 +260,27 @@ window#waybar.hidden {
 	color: @re1;
 }
 
-#custom-notifications.dnd-none:hover {
+box:hover > #custom-notifications.dnd-none {
 	color: @re1;
 	background-color: @re2;
 }
 
-
-
-#custom-updates {
-	color: @wh0;
-	font-size: 20px;
-	margin: 0 20px;
-}
-
-#custom-updates:hover {
-	background-color: @gr1;
-}
-
-
-
-
-#custom-wf-recorder {
-	color: @re0;
-	background-color: @no1;
-}
-
-#bluetooth {
-	color: @re0;
-	background-color: @no1;
-}
 
 #language {
 	color: @re0;
 	background-color: @no1;
 }
 
-#custom-brightness {
-	background-color: @no1;
-}
-
-#custom-brightness:hover {
-	background-color: @re1;
-}
-
-#custom-brightness.max {
-	color: @re0;
-}
-
-#custom-brightness.high {
-	color: @ye0;
-}
-
-#custom-brightness.mid {
-	color: @wh0;
-}
-
-#custom-brightness.low {
-	color: @cy0;
-}
-
-#custom-brightness.min {
-	color: @re0;
-}
 
 #tray {
 	color: @re0;
 	background-color: @no1;
 }
 
-#custom-wf-recorder:hover,
-#bluetooth:hover,
 #language:hover {
 	color: @re0;
 	background-color: @re2;
 }
-
 
 
 #window {
@@ -364,22 +290,17 @@ window#waybar.hidden {
 	border: none;
 }
 
-/* === REBUILD === */
-
 #custom-rebuild {
 	color: @re0;
 	background-color: @no1;
 }
 
-#custom-rebuild:hover {
+box:hover > #custom-rebuild {
 	color: @re0;
 	background-color: @re2;
 }
 
 
-/* === CENTER BALANCE === */
-
-/* Equal widths on both sides keep the middle of the bar in the middle */
 #clock.date,
 #clock.time {
 	min-width: 90px;
@@ -388,4 +309,34 @@ window#waybar.hidden {
 #custom-rebuild,
 #custom-notifications {
 	min-width: 24px;
+}
+
+
+#custom-drawer,
+#backlight,
+#battery {
+	color: @re0;
+	background-color: @no1;
+}
+
+box:hover > #custom-drawer:not(.warning):not(.critical),
+#backlight:hover,
+#battery:hover {
+	background-color: @re2;
+}
+
+#battery.charging {
+	color: @gr0;
+}
+
+#custom-drawer.warning,
+#battery.warning:not(.charging) {
+	color: @no0;
+	background-color: @ye0;
+}
+
+#custom-drawer.critical,
+#battery.critical:not(.charging) {
+	color: @no0;
+	background-color: @err0;
 }

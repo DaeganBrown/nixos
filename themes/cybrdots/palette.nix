@@ -1,4 +1,4 @@
-# Their hypr/colors.lua, without the leading #
+# From cybrdots' hypr/colors.lua, without the leading #
 {
   no0 = "030408"; no1 = "05070D"; no2 = "0A0E1A";
   re0 = "F24848"; re1 = "631F21"; re2 = "331215";

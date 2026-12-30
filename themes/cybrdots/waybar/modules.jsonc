@@ -49,7 +49,7 @@
 	"memory": {
 		"format": " {}%",
 		"on-click": "toggle-popup popup-btop kitty --class popup-btop btop",
-		"tooltip-format": "RAM",
+		"tooltip-format": "<span color='#F24848'><b>Memory</b></span>\n<span color='#898D99'>Used   </span><b>{used:0.1f} GiB</b>  {percentage}%\n<span color='#898D99'>Free   </span><b>{avail:0.1f} GiB</b>\n<span color='#898D99'>Total  </span><b>{total:0.1f} GiB</b>\n<span color='#898D99'>Swap   </span><b>{swapUsed:0.1f} / {swapTotal:0.1f} GiB</b>  {swapPercentage}%",
 		"interval": 2
 	},
 	"network": {
@@ -206,5 +206,50 @@
 		"tooltip-format": "Left: rebuild menu | Right: quick switch",
 		"on-click": "nixos-rebuild-menu",
 		"on-click-right": "refresh-nix-config-button switch"
+	},
+	"cpu": {
+		"on-click": "toggle-popup popup-btop kitty --class popup-btop btop",
+		"format": " {usage}%",
+		"tooltip-format": "<span color='#F24848'><b>CPU</b></span>\n<span color='#898D99'>Usage  </span><b>{usage}%</b>\n<span color='#898D99'>Clock  </span><b>{avg_frequency:0.2f} GHz</b>  peak {max_frequency:0.2f}\n<span color='#898D99'>Load   </span><b>{load1:0.2f}</b>  {load5:0.2f}  {load15:0.2f}\n<span color='#898D99'>Cores  </span><span color='#30F291'>{icons}</span>",
+		"format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
+		"interval": 2
+	},
+	"battery": {
+		"format": "{capacity}% {icon}",
+		"format-charging": " {capacity}%",
+		"format-plugged": " {capacity}%",
+		"format-alt": "{time} {icon}",
+		"format-icons": [
+			"󰂎",
+			"󰁺",
+			"󰁻",
+			"󰁼",
+			"󰁽",
+			"󰁾",
+			"󰁿",
+			"󰂀",
+			"󰂁",
+			"󰂂",
+			"󰁹"
+		],
+		"tooltip": false,
+		"interval": 5,
+		"states": {
+			"warning": 30,
+			"critical": 10
+		}
+	},
+	"backlight": {
+		"format": "󰃠 {percent}%",
+		"tooltip": false,
+		"on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
+		"on-scroll-down": "brightnessctl -e4 -n2 set 5%-"
+	},
+	"custom/drawer": {
+		"exec": "cybr-drawer-status",
+		"return-type": "json",
+		"interval": 10,
+		"format": "󰓅",
+		"on-click": "cybr-drawer"
 	}
 }

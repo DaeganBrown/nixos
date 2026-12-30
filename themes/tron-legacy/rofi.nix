@@ -1,4 +1,3 @@
-# Keeps the look the launcher had under fuzzel
 { config, ... }:
 let
   c = config.lib.stylix.colors.withHashtag;

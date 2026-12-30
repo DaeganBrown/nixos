@@ -5,6 +5,7 @@ let
   # By name, in order: the first monitor gets the main bar
   outputs = lib.attrNames osConfig.custom.monitors;
   twoBars = lib.length outputs >= 2;
+  laptop = osConfig.services.tlp.enable;
   inherit (osConfig.custom.bar) position;
 
   # The arrows are cut for a top bar, so a bottom one mirrors them
@@ -17,9 +18,11 @@ let
         (render.file (./waybar/svg + "/${name}")));
   }) (lib.attrNames (builtins.readDir ./waybar/svg)));
 
+  modules = pkgs.writeText "modules.jsonc" (render.file ./waybar/modules.jsonc);
+
   bar = extra: {
     inherit position;
-    include = [ "${./waybar/modules.jsonc}" ];
+    include = [ "${modules}" ];
     height = 31;
     layer = "top";
     mode = "dock";
@@ -51,7 +54,7 @@ let
       "network"
       "hyprland/language"
       "pulseaudio"
-    ];
+    ] ++ lib.optional laptop "custom/drawer";
   } // lib.optionalAttrs twoBars { output = lib.elemAt outputs 0; });
 
   secondBar = bar {
@@ -75,6 +78,21 @@ let
     ];
   };
 
+  drawer = pkgs.writeText "cybr-drawer.json" (builtins.toJSON {
+    include = [ "${modules}" ];
+    inherit position;
+    height = 31;
+    layer = "top";
+    exclusive = false;
+    modules-right = [
+      "custom/arrow-right-no1"
+      "backlight"
+      "memory"
+      "cpu"
+      "battery"
+    ];
+  });
+
   python = pkgs.python3.withPackages (p: [ p.pygobject3 ]);
   typelibs = lib.makeSearchPath "lib/girepository-1.0"
     [ pkgs.playerctl pkgs.glib.out pkgs.gobject-introspection ];
@@ -93,6 +111,37 @@ in {
 
   home.packages = [
     pkgs.networkmanagerapplet
+
+    (pkgs.writeShellScriptBin "cybr-drawer" ''
+      pkill -f 'cybr-drawer[.]json' && exit 0
+
+      config=$XDG_RUNTIME_DIR/cybr-drawer.json
+      hyprctl -j monitors | jq --slurpfile base ${drawer} '
+        (map(select(.focused)) | .[0]) as $m
+        | $base[0] + { output: $m.name, "margin-left": ((($m.width / $m.scale) | floor) - 420) }
+      ' > "$config"
+
+      exec waybar -c "$config" -s "''${XDG_CONFIG_HOME:-$HOME/.config}/waybar/style.css"
+    '')
+
+    (pkgs.writeShellScriptBin "cybr-drawer-status" ''
+      class=
+      text="Brightness, memory, CPU and battery"
+      for battery in /sys/class/power_supply/BAT*; do
+        [ -r "$battery/capacity" ] || continue
+        level=$(cat "$battery/capacity")
+        text="Battery $level%"
+        if [ "$(cat "$battery/status")" != Charging ]; then
+          if [ "$level" -le 10 ]; then
+            class=critical
+          elif [ "$level" -le 30 ]; then
+            class=warning
+          fi
+        fi
+        break
+      done
+      printf '{"text": "ok", "tooltip": "%s", "class": "%s"}\n' "$text" "$class"
+    '')
 
     (pkgs.writeShellScriptBin "cybr-mediaplayer" ''
       GI_TYPELIB_PATH=${typelibs} exec ${python}/bin/python3 ${./waybar/mediaplayer.py}
