@@ -9,6 +9,7 @@ scan_timeout = 100
 
 format = """
 $username\
+$hostname\
 [](fg:no1 bg:re2)\
 $shell\
 [](fg:re2 bg:re0)\
@@ -39,6 +40,11 @@ show_always = true
 style_user = "bg:no1 fg:re0"
 format = '[ $user ]($style)'
 disabled = false
+
+[hostname]
+ssh_only = true
+style = "bold bg:no1 fg:gr0"
+format = '[@ $hostname ]($style)'
 
 [shell]
 style = "bg:re2 fg:re0"
