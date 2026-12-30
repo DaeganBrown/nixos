@@ -1,9 +1,9 @@
-{ ... }:
+{ osConfig, ... }:
 
 {
   programs.waybar.settings.mainBar = {
     layer = "top";
-    position = "top";
+    position = osConfig.custom.bar.position;
     height = 30;
 
     modules-left = [ "hyprland/workspaces" ];

@@ -17,10 +17,7 @@
   custom = {
     boot.loader = "systemd-boot";
     theme = "tron-legacy";
-    tron-legacy = {
-      fontSize = 15;
-      barPosition = "bottom";
-    };
+    bar.position = "bottom";
     locale.timeZone = "America/Chicago";
     gpu.vendor = [ "amd" ];
     docker.enable = true;

@@ -3,6 +3,7 @@
 {
   imports = [
     ./audio.nix
+    ./bar.nix
     ./boot.nix
     ./display.nix
     ./docker.nix

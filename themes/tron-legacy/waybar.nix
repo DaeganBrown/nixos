@@ -13,7 +13,7 @@ in
     };
     settings.mainBar = {
       layer = "top";
-      position = osConfig.custom.tron-legacy.barPosition;
+      position = osConfig.custom.bar.position;
       mod = "dock";
       margin-left = 10;
       margin-right = 10;

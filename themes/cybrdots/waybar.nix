@@ -5,8 +5,20 @@ let
   # By name, in order: the first monitor gets the main bar
   outputs = lib.attrNames osConfig.custom.monitors;
   twoBars = lib.length outputs >= 2;
+  inherit (osConfig.custom.bar) position;
+
+  # The arrows are cut for a top bar, so a bottom one mirrors them
+  flip = lib.replaceStrings [ "<path " ]
+    [ ''<path transform="matrix(1 0 0 -1 0 31)" '' ];
+  arrows = pkgs.linkFarm "waybar-svg" (map (name: {
+    inherit name;
+    path = pkgs.writeText name
+      ((if position == "bottom" then flip else lib.id)
+        (render.file (./waybar/svg + "/${name}")));
+  }) (lib.attrNames (builtins.readDir ./waybar/svg)));
 
   bar = extra: {
+    inherit position;
     include = [ "${./waybar/modules.jsonc}" ];
     height = 31;
     layer = "top";
@@ -77,7 +89,7 @@ in {
   };
 
   # The stylesheet points at these by relative path
-  xdg.configFile."waybar/svg".source = render.dir pkgs "waybar-svg" ./waybar/svg;
+  xdg.configFile."waybar/svg".source = arrows;
 
   home.packages = [
     pkgs.networkmanagerapplet
