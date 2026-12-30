@@ -1,8 +1,10 @@
 # Terminal, editor and command-line tools
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, osConfig, ... }:
 let
-  c = import ./palette.nix;
+  c = osConfig.custom.cybrdots.palette;
   on = { enable = lib.mkDefault true; };
+  cfg = osConfig.custom.cybrdots;
+  render = import ./render.nix { inherit lib cfg; };
 
   starship = lib.importTOML ./apps/starship.toml;
 in {
@@ -28,7 +30,9 @@ in {
     wallpaper = [
       {
         monitor = "";
-        path = "${config.home.homeDirectory}/media/wallpapers/cybrdots";
+        path =
+          if cfg.wallpaper != null then "${cfg.wallpaper}"
+          else "${config.home.homeDirectory}/media/wallpapers/cybrdots";
         fit_mode = "cover";
         # Seconds between wallpapers
         timeout = 600;
@@ -38,11 +42,12 @@ in {
 
   programs.kitty = {
     font = {
-      name = "GeistMono Nerd Font";
+      inherit (cfg.font) name;
       size = 11;
     };
-    extraConfig = builtins.readFile ./apps/kitty.conf;
+    extraConfig = render.file ./apps/kitty.conf;
     settings = {
+      background_opacity = toString cfg.terminalOpacity;
       window_padding_width = 12;
       tab_bar_edge = "bottom";
       tab_bar_style = "powerline";
@@ -58,14 +63,14 @@ in {
 
   programs.nvf.settings.vim = {
     theme.enable = false;
-    additionalRuntimePaths = [ ./nvim ];
+    additionalRuntimePaths = [ (render.dir pkgs "cybrcore-nvim" ./nvim) ];
     luaConfigPost = "vim.cmd.colorscheme('cybrcore')";
   };
 
   programs.starship.settings = starship // {
     palette = "cybr_ship";
     palettes.cybr_ship = lib.mapAttrs (_: color: "#${color}") {
-      inherit (c) no0 no1 re0 re2 gr0 gr2 ye0 ye2 bl0 bl2 cy0 cy2 wh0 wh2 me0 me2 or0 or2;
+      inherit (c) no0 no1 re0 re2 err0 gr0 gr2 ye0 ye2 bl0 bl2 cy0 cy2 wh0 wh2 me0 me2 or0 or2;
       pu0 = c.vi0;
       pu2 = c.vi2;
     };
@@ -73,7 +78,7 @@ in {
 
   programs.bat = {
     themes.cybrcore = {
-      src = ./apps;
+      src = pkgs.writeTextDir "cybrcore.tmTheme" (render.file ./apps/cybrcore.tmTheme);
       file = "cybrcore.tmTheme";
     };
     config.theme = "cybrcore";
@@ -84,7 +89,7 @@ in {
     # The system module installs the build with GPU support
     package = null;
     settings.color_theme = "cybrcore";
-    themes.cybrcore = builtins.readFile ./apps/btop.theme;
+    themes.cybrcore = render.file ./apps/btop.theme;
   };
 
   programs.cava.settings.color = {
@@ -118,8 +123,8 @@ in {
   } // { bg = "-1"; };
 
   xdg.configFile = {
-    "micro/colorschemes/cybrcore.micro".source = ./apps/cybrcore.micro;
-    "yazi/theme.toml".source = ./apps/yazi.toml;
+    "micro/colorschemes/cybrcore.micro".text = render.file ./apps/cybrcore.micro;
+    "yazi/theme.toml".text = render.file ./apps/yazi.toml;
     "fastfetch/config.jsonc".source = ./apps/fastfetch.jsonc;
   };
 }

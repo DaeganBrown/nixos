@@ -1,6 +1,7 @@
 { config, lib, pkgs, osConfig, ... }:
 let
-  c = import ./palette.nix;
+  c = osConfig.custom.cybrdots.palette;
+  render = import ./render.nix { inherit lib; cfg = osConfig.custom.cybrdots; };
   # By name, in order: the first monitor gets the main bar
   outputs = lib.attrNames osConfig.custom.monitors;
   twoBars = lib.length outputs >= 2;
@@ -71,11 +72,11 @@ in {
     style =
       lib.concatStrings (lib.mapAttrsToList
         (name: value: "@define-color ${name} #${value};\n") c)
-      + builtins.readFile ./waybar/style.css;
+      + render.file ./waybar/style.css;
   };
 
   # The stylesheet points at these by relative path
-  xdg.configFile."waybar/svg".source = ./waybar/svg;
+  xdg.configFile."waybar/svg".source = render.dir pkgs "waybar-svg" ./waybar/svg;
 
   home.packages = [
     pkgs.networkmanagerapplet

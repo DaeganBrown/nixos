@@ -1,6 +1,6 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, osConfig, ... }:
 let
-  c = import ./palette.nix;
+  c = osConfig.custom.cybrdots.palette;
   rgb = color: "rgba(${color}ff)";
 
   lua = lib.generators.mkLuaInline;

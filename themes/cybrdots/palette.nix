@@ -11,4 +11,8 @@
   me0 = "4D5A80"; me1 = "212638"; me2 = "0D1120";
   or0 = "F26118"; or1 = "63290E"; or2 = "33170B";
   pi0 = "F230B2"; pi1 = "63164C"; pi2 = "330D2A";
+  # Errors and removals, additions, and the menus' highlight
+  err0 = "F24848"; err1 = "631F21";
+  ok0 = "30F291"; ok1 = "15633F";
+  hover = "F75049";
 }

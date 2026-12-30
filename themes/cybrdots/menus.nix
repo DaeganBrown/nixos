@@ -1,9 +1,10 @@
 # Rofi, its menus, and notifications
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, osConfig, ... }:
 let
-  c = import ./palette.nix;
+  c = osConfig.custom.cybrdots.palette;
 
   script = pkgs.writeShellScriptBin;
+  render = import ./render.nix { inherit lib; cfg = osConfig.custom.cybrdots; };
 
   # The key list is read from the binds themselves, so it cannot fall behind
   tidy = text:
@@ -60,7 +61,7 @@ in {
 
   xdg.configFile = lib.listToAttrs (map (file: {
     name = "rofi/${file}";
-    value.source = ./rofi + "/${file}";
+    value.text = render.file (./rofi + "/${file}");
   }) [
     "config.rasi"
     "style.rasi"
@@ -69,12 +70,8 @@ in {
     "scripts/clipboard/style.rasi"
     "scripts/screenshot/style.rasi"
     "scripts/screenshot/selection-style.rasi"
-  ]) // {
-    "rofi/theme/cybrcore.rasi".text =
-      lib.replaceStrings [ "#030408" "#F24848" "#331215" ]
-        [ "#${c.no0}" "#${c.re0}" "#${c.re2}" ]
-        (builtins.readFile ./rofi/theme/cybrcore.rasi);
-  };
+    "theme/cybrcore.rasi"
+  ]);
 
   services.swaync = {
     settings = lib.importJSON ./swaync/config.json;
@@ -82,6 +79,6 @@ in {
       lib.concatStrings (lib.mapAttrsToList
         (name: value: "@define-color ${name} #${value};\n")
         (c // { gr0tr = "${c.gr0}40"; tr0 = "${c.no0}0d"; }))
-      + builtins.readFile ./swaync/style.css;
+      + render.file ./swaync/style.css;
   };
 }

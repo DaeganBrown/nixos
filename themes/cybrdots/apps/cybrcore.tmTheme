@@ -212,7 +212,7 @@
                 <key>foreground</key>
                 <string>#030408</string>
                 <key>background</key>
-                <string>#F24848</string>
+                <string>#@err0@</string>
             </dict>
         </dict>
         
@@ -225,7 +225,7 @@
             <key>settings</key>
             <dict>
                 <key>foreground</key>
-                <string>#30F291</string>
+                <string>#@ok0@</string>
                 <key>background</key>
                 <string>#0C3423</string>
             </dict>
@@ -239,7 +239,7 @@
             <key>settings</key>
             <dict>
                 <key>foreground</key>
-                <string>#F24848</string>
+                <string>#@err0@</string>
                 <key>background</key>
                 <string>#331215</string>
             </dict>

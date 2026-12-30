@@ -49,11 +49,11 @@ color-link symbol.operator "#4D5A80"
 color-link symbol.tag "#4D5A80"
 
 # ERRORS
-color-link error "#030408,#F24848"
-color-link gutter-error "#F24848,#331215"
+color-link error "#030408,#@err0@"
+color-link gutter-error "#@err0@,#331215"
 color-link gutter-warning "#F2D230,#332D10"
 
 # DIFFS
-color-link diff-added "#30F291,#0C3423"
+color-link diff-added "#@ok0@,#0C3423"
 color-link diff-modified "#F2D230,#332D10"
-color-link diff-deleted "#F24848,#331215"
+color-link diff-deleted "#@err0@,#331215"

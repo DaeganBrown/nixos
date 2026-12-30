@@ -14,7 +14,7 @@
 
   custom = {
     boot.loader = "systemd-boot";
-    theme = "cybrdots";
+    theme = "tron-cybrdots";
     steam.enable = true;
     locale.timeZone = "America/Chicago";
     gpu.vendor = [ "amd" ];

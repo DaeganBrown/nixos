@@ -77,7 +77,7 @@ local function setup(configs)
       TypeDef = { fg = colors.ye0, },
       Special = { fg = colors.gr0, italic = true },
       SpecialComment = { fg = colors.me0, italic = true, },
-      Error = { fg = colors.re1, }, --FIX LATER
+      Error = { fg = colors.err1, }, --FIX LATER
       Todo = { fg = colors.vi0, bold = true, italic = true, },
       Underlined = { fg = colors.cy0, underline = true, },
 
@@ -97,12 +97,12 @@ local function setup(configs)
       StatusLineTermNC = { fg = colors.me0, }, --FIGURE OUT
 
       Directory = { fg = colors.cy0, },
-      DiffAdd = { fg = colors.bg, bg = colors.gr0, },
+      DiffAdd = { fg = colors.bg, bg = colors.ok0, },
       DiffChange = { fg = colors.or0, },
-      DiffDelete = { fg = colors.re0, },
+      DiffDelete = { fg = colors.err0, },
       DiffText = { fg = colors.me0, },
 
-      ErrorMsg = { fg = colors.re1, }, --FIX LATER
+      ErrorMsg = { fg = colors.err1, }, --FIX LATER
       VertSplit = { fg = colors.no0, },
       WinSeparator = { fg = colors.no0, },
       Folded = { fg = colors.me0, },
@@ -138,7 +138,7 @@ local function setup(configs)
       EndOfBuffer = endOfBuffer,
 
       -- TreeSitter
-      ['@error'] = { fg = colors.re1, }, --FIX LATER
+      ['@error'] = { fg = colors.err1, }, --FIX LATER
       ['@punctuation.delimiter'] = { fg = colors.fg, },
       ['@punctuation.bracket'] = { fg = colors.fg, },
       ['@markup.list'] = { fg = colors.cy0, },
@@ -280,23 +280,23 @@ local function setup(configs)
 		['@markup.heading.6.markdown'] = { link = 'rainbowcol6' },
 
       --  Diff
-      diffAdded = { fg = colors.gr0, },
-      diffRemoved = { fg = colors.re0, },
+      diffAdded = { fg = colors.ok0, },
+      diffRemoved = { fg = colors.err0, },
       diffFileId = { fg = colors.ye0, bold = true, reverse = true, },
       diffFile = { fg = colors.nontext, },
-      diffNewFile = { fg = colors.gr0, },
-      diffOldFile = { fg = colors.re0, },
+      diffNewFile = { fg = colors.ok0, },
+      diffOldFile = { fg = colors.err0, },
 
       debugPc = { bg = colors.menu, },
       debugBreakpoint = { fg = colors.re0, reverse = true, },
 
       -- Git Signs
-      GitSignsAdd = { fg = colors.gr1, }, --FIX LATER
+      GitSignsAdd = { fg = colors.ok1, }, --FIX LATER
       GitSignsChange = { fg = colors.cy0, },
-      GitSignsDelete = { fg = colors.re1, }, --FIX LATER
-      GitSignsAddLn = { fg = colors.no0, bg = colors.gr1, }, --FIX LATER
+      GitSignsDelete = { fg = colors.err1, }, --FIX LATER
+      GitSignsAddLn = { fg = colors.no0, bg = colors.ok1, }, --FIX LATER
       GitSignsChangeLn = { fg = colors.no0, bg = colors.cy0, },
-      GitSignsDeleteLn = { fg = colors.no0, bg = colors.re1, }, --FIX LATER
+      GitSignsDeleteLn = { fg = colors.no0, bg = colors.err1, }, --FIX LATER
       GitSignsCurrentLineBlame = { fg = colors.wh0, },
 
       -- Telescope
@@ -308,9 +308,9 @@ local function setup(configs)
       TelescopeNormal = { fg = colors.fg, bg = colors.bg, },
       TelescopeMatching = { fg = colors.gr0, },
       TelescopePromptPrefix = { fg = colors.vi0, },
-      TelescopeResultsDiffDelete = { fg = colors.re0 },
+      TelescopeResultsDiffDelete = { fg = colors.err0 },
       TelescopeResultsDiffChange = { fg = colors.cy0 },
-      TelescopeResultsDiffAdd = { fg = colors.gr0 },
+      TelescopeResultsDiffAdd = { fg = colors.ok0 },
 
       -- Flash
       FlashLabel =  { fg = colors.re0, bg = colors.re2 },
@@ -351,32 +351,32 @@ local function setup(configs)
       BufferLineSeparator = { fg = colors.re0 },
 
       -- LSP
-      DiagnosticError = { fg = colors.re0, },
+      DiagnosticError = { fg = colors.err0, },
       DiagnosticWarn = { fg = colors.ye0, },
       DiagnosticInfo = { fg = colors.cy0, },
       DiagnosticHint = { fg = colors.cy0, },
-      DiagnosticUnderlineError = { undercurl = true, sp = colors.re0, },
+      DiagnosticUnderlineError = { undercurl = true, sp = colors.err0, },
       DiagnosticUnderlineWarn = { undercurl = true, sp = colors.ye0, },
       DiagnosticUnderlineInfo = { undercurl = true, sp = colors.cy0, },
       DiagnosticUnderlineHint = { undercurl = true, sp = colors.cy0, },
-      DiagnosticSignError = { fg = colors.re0, },
+      DiagnosticSignError = { fg = colors.err0, },
       DiagnosticSignWarn = { fg = colors.ye0, },
       DiagnosticSignInfo = { fg = colors.cy0, },
       DiagnosticSignHint = { fg = colors.cy0, },
-      DiagnosticFloatingError = { fg = colors.re0, },
+      DiagnosticFloatingError = { fg = colors.err0, },
       DiagnosticFloatingWarn = { fg = colors.ye0, },
       DiagnosticFloatingInfo = { fg = colors.cy0, },
       DiagnosticFloatingHint = { fg = colors.cy0, },
-      DiagnosticVirtualTextError = { fg = colors.re0, },
+      DiagnosticVirtualTextError = { fg = colors.err0, },
       DiagnosticVirtualTextWarn = { fg = colors.ye0, },
       DiagnosticVirtualTextInfo = { fg = colors.cy0, },
       DiagnosticVirtualTextHint = { fg = colors.cy0, },
 
-      LspDiagnosticsDefaultError = { fg = colors.re0, },
+      LspDiagnosticsDefaultError = { fg = colors.err0, },
       LspDiagnosticsDefaultWarning = { fg = colors.ye0, },
       LspDiagnosticsDefaultInformation = { fg = colors.cy0, },
       LspDiagnosticsDefaultHint = { fg = colors.cy0, },
-      LspDiagnosticsUnderlineError = { fg = colors.re0, undercurl = true, },
+      LspDiagnosticsUnderlineError = { fg = colors.err0, undercurl = true, },
       LspDiagnosticsUnderlineWarning = { fg = colors.ye0, undercurl = true, },
       LspDiagnosticsUnderlineInformation = { fg = colors.cy0, undercurl = true, },
       LspDiagnosticsUnderlineHint = { fg = colors.cy0, undercurl = true, },
@@ -649,14 +649,14 @@ local function setup(configs)
       SnacksPickerTitle = { fg = colors.cy0, bold = true },
 
       -- Neogit
-      NeogitDiffAdd = { fg = colors.gr1, bg = colors.menu }, --FIX LATER
-      NeogitDiffDelete = { fg = colors.re1, bg = colors.menu }, --FIX LATER
+      NeogitDiffAdd = { fg = colors.ok1, bg = colors.menu }, --FIX LATER
+      NeogitDiffDelete = { fg = colors.err1, bg = colors.menu }, --FIX LATER
       NeogitDiffContext = { fg = colors.me0, bg = colors.visual },
-      NeogitDiffAddHighlight = { fg = colors.gr0, bg = colors.bg },
-      NeogitDiffDeleteHighlight = { fg = colors.re0, bg = colors.bg },
+      NeogitDiffAddHighlight = { fg = colors.ok0, bg = colors.bg },
+      NeogitDiffDeleteHighlight = { fg = colors.err0, bg = colors.bg },
       NeogitDiffContextHighlight = { fg = colors.me0, bg = colors.visual },
-      NeogitDiffAddCursor = { fg = colors.gr0, bg = colors.sel },
-      NeogitDiffDeleteCursor = { fg = colors.re0, bg = colors.sel },
+      NeogitDiffAddCursor = { fg = colors.ok0, bg = colors.sel },
+      NeogitDiffDeleteCursor = { fg = colors.err0, bg = colors.sel },
       NeogitDiffContextCursor = { fg = colors.me0, bg = colors.sel },
 
    }
