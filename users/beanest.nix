@@ -5,8 +5,9 @@
     git = {
       enable = true;
       userName = "Beanest";
-      # Placeholder until beanest has a git account. Commits are unsigned.
+      # Placeholder until beanest has a git account
       userEmail = "beanest@example.invalid";
+      signingKey = "~/.ssh/id_ed25519";
     };
     browser = {
       command = "google-chrome-stable";
