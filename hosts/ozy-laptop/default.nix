@@ -59,6 +59,11 @@
   };
   custom.printing.enable = true;
   custom.steam.enable = true;
+  custom.supernote.enable = true;
+  custom.ollama = {
+    enable = true;
+    models = [ "glm-ocr" "qwen3.5:9b" ];
+  };
   custom.ethernet-mdr = {
     enable = true;
     interface = "enp2s0";

@@ -24,6 +24,7 @@
     ./rofi.nix
     ./screenshots.nix
     ./starship.nix
+    ./supernote.nix
     ./swaync.nix
     ./thunar.nix
     ./wallpaper.nix

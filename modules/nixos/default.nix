@@ -17,11 +17,13 @@
     ./networking.nix
     ./nix.nix
     ./nix-ld.nix
+    ./ollama.nix
     ./packages.nix
     ./printing.nix
     ./ruview.nix
     ./steam.nix
     ./stylix.nix
+    ./supernote.nix
     ./tailscale.nix
     ./theme.nix
     ./thunar.nix
