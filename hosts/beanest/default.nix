@@ -15,7 +15,7 @@
 
   custom = {
     boot.loader = "systemd-boot";
-    theme = "tron-legacy";
+    theme = "tron-cybrdots";
     bar.position = "bottom";
     gpu.vendor = [ "nvidia" ];
     monitors."HDMI-A-1" = {
