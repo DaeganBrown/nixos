@@ -1,3 +1,13 @@
+## v1.4.0 - 2026-12-31
+
+### Features
+- Supernote app
+- Beanest ready to go
+
+### Fixes
+- Added key location to beanest git
+
+
 ## v1.3.0 - 2026-12-30
 
 ### Features
