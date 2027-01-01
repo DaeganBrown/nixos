@@ -1,4 +1,4 @@
-{ config, lib, pkgs, osConfig, ... }:
+{ config, lib, osConfig, ... }:
 let
   cfg = config.custom.hyprland;
   monitors = osConfig.custom.monitors;

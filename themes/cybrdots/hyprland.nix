@@ -1,4 +1,4 @@
-{ config, lib, pkgs, osConfig, ... }:
+{ lib, osConfig, ... }:
 let
   c = osConfig.custom.cybrdots.palette;
   rgb = color: "rgba(${color}ff)";

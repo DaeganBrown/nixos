@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   custom = {
@@ -30,7 +30,7 @@
     pkgs.claude-code
     pkgs.python3
 
-    # Shown on the tron-legacy bar
+    # For the tron-legacy bar, which ozy's hosts don't currently use
     (pkgs.writeShellScriptBin "countdown" ''
       target="2027-05-29 00:00:00"
 

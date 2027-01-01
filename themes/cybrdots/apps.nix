@@ -1,5 +1,5 @@
 # Terminal, editor and command-line tools
-{ config, lib, pkgs, osConfig, ... }:
+{ lib, pkgs, osConfig, ... }:
 let
   c = osConfig.custom.cybrdots.palette;
   on = { enable = lib.mkDefault true; };

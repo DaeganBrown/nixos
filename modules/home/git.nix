@@ -19,7 +19,7 @@ in {
     signingKey = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;
-      description = "Public SSH key used for signing. Null skips";
+      description = "SSH key file used for signing. Null skips";
     };
   };
 
