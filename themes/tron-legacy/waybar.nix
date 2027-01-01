@@ -103,7 +103,7 @@ in
       };
       "custom/discord" = {
         format = "  ";
-        on-click = "${openOrFocus} discordptb discord";
+        on-click = "${openOrFocus} discordptb discord-ptb";
         tooltip = true;
         tooltip-format = "Discord";
       };

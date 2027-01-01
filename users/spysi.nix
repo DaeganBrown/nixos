@@ -16,7 +16,7 @@
     bash.enable = true;
 
     favorites = [
-      { name = "Discord"; command = "discordptb"; class = "discord"; icon = "discord"; }
+      { name = "Discord"; command = "discordptb"; class = "discord-ptb"; icon = "discord"; }
       { name = "Steam"; command = "steam"; class = "steam"; icon = "steam"; }
     ];
 
