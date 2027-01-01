@@ -29,6 +29,7 @@ in {
 
   config = lib.mkIf cfg.enable {
     programs.hyprlock.enable = lib.mkDefault true;
+    services.hyprpolkitagent.enable = lib.mkDefault true;
 
     wayland.windowManager.hyprland = {
       enable = true;
