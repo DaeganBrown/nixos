@@ -176,6 +176,7 @@ class SyncTest(unittest.TestCase):
 
     def test_notes_are_kept_when_deleted_on_the_device(self):
         (self.dev / "Note/Meeting").mkdir()
+        (self.dev / "MyStyle").mkdir(exist_ok=True)
         (self.dev / "Note/Meeting/x.note").write_bytes(b"note")
         self.sync()
         local = self.lib / "supernote/Note/Meeting/x.note"

@@ -207,7 +207,9 @@ class Sync:
             for path, entry in found.items():
                 self.guarded(path, self.pull, path, entry, self.library.data / path)
             for path, record in self.state["pulled"].items():
-                if not path.startswith(tree + "/") or path in found:
+                if not path.startswith(tree + "/"):
+                    continue
+                if path in found:
                     record.pop("gone", None)
                 elif not record.get("gone"):
                     self.attention.append(
