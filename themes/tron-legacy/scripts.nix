@@ -26,12 +26,10 @@
         else
           text="$artist - $title"
         fi
-        len=$(echo -n "$text" | wc -c)
-        if [ "$len" -gt 40 ]; then
-          text=$(echo -n "$text" | cut -c1-37)
-          text="$text..."
+        if [ "''${#text}" -gt 40 ]; then
+          text="''${text:0:37}..."
         fi
-        echo "{\"text\": \"$text\", \"class\": \"$active_player\"}"
+        jq -cn --arg text "$text" --arg class "$active_player" '$ARGS.named'
       fi
     '')
   ];

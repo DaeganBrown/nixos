@@ -15,7 +15,7 @@ in
     settings.mainBar = {
       layer = "top";
       position = osConfig.custom.bar.position;
-      mod = "dock";
+      mode = "dock";
       margin-left = 10;
       margin-right = 10;
       margin-top = 7;
@@ -126,6 +126,7 @@ in
         exec-if = "playerctl --all-players status 2>/dev/null | grep -qE 'Playing'";
         tooltip = false;
         return-type = "json";
+        escape = true;
         interval = 3;
       };
       #==================#
@@ -278,7 +279,7 @@ in
         calendar = {
           mode = "month";
           mode-mon-col = 3;
-          on-scoll = 1;
+          on-scroll = 1;
           on-click = "shift_reset";
           on-click-right = "mode";
           format = 
