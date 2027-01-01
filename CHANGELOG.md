@@ -1,3 +1,12 @@
+## v1.4.1 - 2027-01-01
+
+### Features
+- Favorites button added to cybrdots
+
+### Fixes
+- Removed repeated supernote warning
+
+
 ## v1.4.0 - 2026-12-31
 
 ### Features
