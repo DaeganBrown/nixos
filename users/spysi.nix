@@ -15,6 +15,11 @@
     nvf.enable = true;
     bash.enable = true;
 
+    favorites = [
+      { name = "Discord"; command = "discordptb"; class = "discord"; icon = "discord"; }
+      { name = "Steam"; command = "steam"; class = "steam"; icon = "steam"; }
+    ];
+
     discord.enable = true;
     firefox.enable = true;
     media.enable = true;

@@ -2,6 +2,7 @@
 
 let
   browser = config.custom.browser;
+  openOrFocus = import ../../modules/home/open-or-focus.nix pkgs;
 in
 {
   home.packages = [ pkgs.networkmanager_dmenu ];
@@ -90,25 +91,25 @@ in
       };
       "custom/steam" = {
         format = "  ";
-        on-click = "open-or-focus steam steam";
+        on-click = "${openOrFocus} steam steam";
         tooltip  = true;
         tooltip-format = "Steam";
       };
       "custom/browser" = {
         format = "  ";
-        on-click = "open-or-focus ${browser.command} ${browser.class}";
+        on-click = "${openOrFocus} ${browser.command} ${browser.class}";
         tooltip = true;
         tooltip-format = browser.command;
       };
       "custom/discord" = {
         format = "  ";
-        on-click = "open-or-focus discordptb discord";
+        on-click = "${openOrFocus} discordptb discord";
         tooltip = true;
         tooltip-format = "Discord";
       };
       "custom/stoat" = {
         format = " 󱌧 ";
-        on-click = "open-or-focus stoat-desktop stoat";
+        on-click = "${openOrFocus} stoat-desktop stoat";
         tooltip = true;
         tooltip-format = "Stoat";
       };

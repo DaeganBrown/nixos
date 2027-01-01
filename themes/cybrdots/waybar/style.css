@@ -42,6 +42,7 @@ tooltip label {
 #tray,
 #language,
 #custom-rebuild,
+#custom-favorites,
 #custom-notifications,
 #custom-drawer,
 #pulseaudio,
@@ -290,12 +291,14 @@ box:hover > #custom-notifications.dnd-none {
 	border: none;
 }
 
-#custom-rebuild {
+#custom-rebuild,
+#custom-favorites {
 	color: @re0;
 	background-color: @no1;
 }
 
-box:hover > #custom-rebuild {
+box:hover > #custom-rebuild,
+box:hover > #custom-favorites {
 	color: @re0;
 	background-color: @re2;
 }

@@ -33,6 +33,7 @@ let
       "custom/arch"
       "custom/arrow-left-re0"
       "hyprland/workspaces"
+    ] ++ lib.optional (config.custom.favorites != [ ]) "custom/favorites" ++ [
       "custom/arrow-left-no1"
     ];
   } // extra;

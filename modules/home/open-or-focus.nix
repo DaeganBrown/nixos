@@ -1,0 +1,12 @@
+pkgs:
+pkgs.writeShellScript "open-or-focus" ''
+  execCommand=$1
+  className=$2
+  running=$(hyprctl -j clients | jq -r ".[] | select(.class == \"$className\") | .class")
+
+  if [[ -n "$running" ]]; then
+    hyprctl dispatch "hl.dsp.focus({ window = \"class:^($className)$\" })"
+  else
+    hyprctl dispatch "hl.dsp.exec_cmd(\"$execCommand\")"
+  fi
+''

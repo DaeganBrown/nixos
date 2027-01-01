@@ -11,6 +11,7 @@
     ./cliphist.nix
     ./dev.nix
     ./embedded.nix
+    ./favorites.nix
     ./firefox.nix
     ./git.nix
     ./hyprland.nix

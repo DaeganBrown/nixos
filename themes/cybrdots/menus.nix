@@ -22,6 +22,22 @@ let
         keys}\t${
       if command != null then builtins.head command
       else lib.removePrefix "hl.dsp." action}";
+  openOrFocus = import ../../modules/home/open-or-focus.nix pkgs;
+  inherit (config.custom) favorites;
+  columns = lib.min 4 (lib.length favorites);
+  rows = (lib.length favorites + columns - 1) / columns;
+  favoritesMenu = script "rofi-favorites" ''
+    choice=$(printf '%s\0icon\x1f%s\n' ${lib.escapeShellArgs
+      (lib.concatMap (app: [ app.name app.icon ]) favorites)} |
+      rofi -dmenu -format i -theme "$HOME/.config/rofi/launcher.rasi" \
+        -theme-str 'window { width: ${toString (columns * 180)}px; } mainbox { children: [ "listview" ]; }' \
+        -theme-str 'listview { columns: ${toString columns}; lines: ${toString rows}; }')
+
+    case $choice in
+    ${lib.concatStrings (lib.imap0 (i: app: ''
+      ${toString i}) exec ${openOrFocus} ${lib.escapeShellArgs [ app.command app.class ]} ;;
+    '') favorites)}esac
+  '';
   keybinds = pkgs.writeText "keybinds"
     (lib.concatMapStringsSep "\n" describe
       config.wayland.windowManager.hyprland.settings.bind);
@@ -32,7 +48,7 @@ in {
     cliphist.enable = true;
   };
 
-  home.packages = [
+  home.packages = lib.optional (favorites != [ ]) favoritesMenu ++ [
     (script "rofi-powermenu" (builtins.readFile ./scripts/powermenu.sh))
 
     (script "rofi-screenshot" ''
