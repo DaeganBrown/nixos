@@ -14,18 +14,22 @@ in {
       gpuBtop
       direnv
       fastfetch
+      file
       fzf
       git
       jq
       baobab
       lazygit
+      p7zip
       pavucontrol
+      pciutils
       playerctl
       rsync
       ripgrep
       swayimg
       tree
       unixtools.ifconfig
+      unzip
       wget
       zathura
       zip
