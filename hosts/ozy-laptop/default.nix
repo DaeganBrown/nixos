@@ -89,7 +89,6 @@
     # Work shell setup
     programs.bash.initExtra = ''
       source ~/projects/llamaworks-docs/scripts/.bash_mdr
-      export GITLAB_TOKEN="$(cat ~/.secret/glab-nix)"
     '';
   };
 }
