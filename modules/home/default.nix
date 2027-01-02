@@ -25,6 +25,7 @@
     ./nvf.nix
     ./nvtop.nix
     ./rofi.nix
+    ./scratch.nix
     ./screenshots.nix
     ./starship.nix
     ./supernote.nix

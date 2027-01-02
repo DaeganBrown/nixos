@@ -10,6 +10,7 @@
     };
     nvf.enable = true;
     bash.enable = true;
+    scratch.enable = true;
     starship.enable = true;
     zen.enable = true;
 
