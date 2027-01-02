@@ -32,14 +32,14 @@
 │       ├── default.nix             # lists every module
 │       └── ...
 ├── profiles/
-│   └── desktop.nix                 # bundles of switches, imported per host
+│   ├── desktop.nix                 # bundles of switches, imported per host
+│   └── laptop.nix                  # desktop, plus laptop hardware
 ├── themes/
 │   └── <theme>/                    # one folder per theme
 │       ├── default.nix
 │       └── ...                     # whatever the theme needs
-├── wallpaper/                      # images
-├── overlays/                       # not yet used
-└── pkgs/                           # not yet used
+├── docs/
+└── pkgs/                           # packages built from this repo
 ```
 
 ## Where things live
@@ -70,7 +70,7 @@ Add an option only when a host or user needs a different value.
 
 ## Hosts
 
-A host imports its hardware file and any profiles, sets `networking.hostName` and `system.stateVersion`, and lists its users in `custom.users`. It also needs a line in `flake.nix`.
+A host imports its hardware file and any profiles, sets `system.stateVersion`, and lists its users in `custom.users`. It also needs a line in `flake.nix`. `mkHost` sets the hostname from the folder name.
 
 ## Users
 

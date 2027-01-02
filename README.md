@@ -3,11 +3,9 @@
 
 # Table of Contents
 
-1. Overview
-2. Table of Contents
-3. Installation
-4. Contributions
-5. Layout
+1. Installation
+2. Contributions
+3. Layout
     1. Philosophy
     2. Repository Structure
     3. Top Level
@@ -16,6 +14,19 @@
 
 
 # Installation
+
+On a machine already running NixOS:
+
+1. Clone this repo to `~/nixos`.
+2. For a new machine, create `hosts/<host>/` with a `default.nix`, copy in `/etc/nixos/hardware-configuration.nix`, and list the host in `flake.nix`.
+3. Stage any new files, since the flake ignores untracked ones.
+4. Build and switch:
+
+```sh
+sudo NIX_CONFIG="experimental-features = nix-command flakes" nixos-rebuild switch --flake ~/nixos#<host>
+```
+
+After that, `refresh-nix-config` rebuilds the current machine.
 
 # Contributions
 
@@ -61,6 +72,9 @@ The scope identifies which part of the setup is being changed
 | host/ozy | Only affects one host (replace ozy with hostname) |
 | theme/tron | Editing a theme setup (replace tron with theme) |
 | modules/nix | Editing a module (replace nix with module) |
+| user/ozy | Editing a user file (replace ozy with username) |
+| profile/desktop | Editing a profile (replace desktop with profile) |
+| lib | Editing the helpers in `lib/` |
 
 # Layout
 
@@ -93,13 +107,11 @@ The Repository is setup to have minimal depth, and maximum breadth.
 │       └── ...
 ├── profiles/
 │   ├── desktop.nix
-│   ├── laptop.nix
-│   └── server.nix
+│   └── laptop.nix
 ├── themes/
 │   ├── <theme>/
 │   └── ...
-├── wallpaper/
-├── overlays/
+├── docs/
 └── pkgs/
 ```
 
@@ -133,10 +145,18 @@ Shared sets of pre-configured options, for like machine or goals.
 
 Bundles of options pre-configured for specific system themes, containing a subdirectory for each theme. Host picks one with `custom.theme`.
 
-### `overlays/`
-
 ### `pkgs/`
+
+Packages built from this repo, such as `supernote-sync`.
+
+### `docs/`
+
+[DESIGN.md](docs/DESIGN.md) explains how the pieces fit together.
 
 ## Adding Users
 
+See [Users](docs/DESIGN.md#users).
+
 ## Adding Modules
+
+See [Modules](docs/DESIGN.md#modules).
