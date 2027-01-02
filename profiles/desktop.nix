@@ -29,6 +29,7 @@ in
         screenshots = on;
         wallpaper = on;
         waybar = on;
+        xdg = on;
       };
     }
   ];

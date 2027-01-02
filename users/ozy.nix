@@ -12,7 +12,6 @@
     bash.enable = true;
     starship.enable = true;
     zen.enable = true;
-    xdg.enable = true;
 
     dev.enable = true;
     discord.enable = true;

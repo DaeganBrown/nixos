@@ -1,11 +1,7 @@
 { config, lib, pkgs, osConfig, ... }:
 let
   cfg = config.custom.screenshots;
-  pictures =
-    if config.custom.xdg.enable
-    then config.xdg.userDirs.pictures
-    else "${config.home.homeDirectory}/pictures";
-  dir = "${pictures}/screenshots";
+  dir = "${config.home.homeDirectory}/media/screenshots";
 
   lua = lib.generators.mkLuaInline;
   toLua = lib.generators.toLua { };
