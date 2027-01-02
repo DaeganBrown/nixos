@@ -17,11 +17,6 @@ let
     size = "(monitor_w*0.6) (monitor_h*0.6)";
   };
 in {
-  custom.hyprland = {
-    lockCommand = "hyprctl dispatch 'hl.dsp.exit()'";
-  };
-  programs.hyprlock.enable = false;
-
   wayland.windowManager.hyprland.settings = {
     config = {
       general = {

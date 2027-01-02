@@ -15,7 +15,9 @@
     ./firefox.nix
     ./git.nix
     ./hyprland.nix
+    ./idle.nix
     ./kitty.nix
+    ./lock.nix
     ./mako.nix
     ./media.nix
     ./micro.nix

@@ -17,18 +17,9 @@ let
   mediaKey = key: command:
     bindWith { locked = true; repeating = true; } key "hl.dsp.exec_cmd(${toLua command})";
 in {
-  options.custom.hyprland = {
-    enable = lib.mkEnableOption "Hyprland user config";
-
-    lockCommand = lib.mkOption {
-      type = lib.types.str;
-      default = "hyprlock";
-      description = "What SUPER+L runs.";
-    };
-  };
+  options.custom.hyprland.enable = lib.mkEnableOption "Hyprland user config";
 
   config = lib.mkIf cfg.enable {
-    programs.hyprlock.enable = lib.mkDefault true;
     services.hyprpolkitagent.enable = lib.mkDefault true;
 
     wayland.windowManager.hyprland = {
@@ -63,7 +54,6 @@ in {
           (exec "SUPER + RETURN" "kitty")
           (exec "SUPER + S" "menu-launch")
           (exec "SUPER + E" "thunar")
-          (exec "SUPER + L" cfg.lockCommand)
           (bind "SUPER + V" ''hl.dsp.window.float({ action = "toggle" })'')
           (bind "SUPER + D" "hl.dsp.window.close()")
           (bind "SUPER + F" "hl.dsp.window.fullscreen()")

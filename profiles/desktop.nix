@@ -22,7 +22,9 @@ in
       custom = {
         rofi = on;
         hyprland = on;
+        idle = on;
         kitty = on;
+        lock = on;
         mako = on;
         screenshots = on;
         wallpaper = on;
