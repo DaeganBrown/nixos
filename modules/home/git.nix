@@ -33,6 +33,8 @@ in {
           signingkey = lib.mkIf (cfg.signingKey != null) cfg.signingKey;
         };
         gpg.format = lib.mkIf (cfg.signingKey != null) "ssh";
+        commit.gpgsign = lib.mkIf (cfg.signingKey != null) (lib.mkDefault true);
+        tag.gpgSign = lib.mkIf (cfg.signingKey != null) (lib.mkDefault true);
         pull.rebase = lib.mkDefault true;
         init.defaultBranch = lib.mkDefault "main";
       };
