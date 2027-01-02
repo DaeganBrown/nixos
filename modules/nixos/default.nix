@@ -10,6 +10,7 @@
     ./docker.nix
     ./ethernet-mdr.nix
     ./fonts.nix
+    ./gc.nix
     ./graphics.nix
     ./greeter.nix
     ./hyprland.nix

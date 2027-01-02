@@ -6,6 +6,7 @@ in
   custom = {
     audio = on;
     fonts = on;
+    gc = on;
     graphics = on;
     hyprland = on;
     locale = on;
