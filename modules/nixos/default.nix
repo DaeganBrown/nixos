@@ -4,6 +4,7 @@
   imports = [
     ./audio.nix
     ./bar.nix
+    ./bluetooth.nix
     ./boot.nix
     ./display.nix
     ./docker.nix

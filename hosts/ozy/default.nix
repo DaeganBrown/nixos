@@ -9,10 +9,8 @@
 
   system.stateVersion = "26.05";
 
-  hardware.bluetooth.enable = true;
-  hardware.bluetooth.powerOnBoot = true;
-
   custom = {
+    bluetooth.enable = true;
     boot.loader = "systemd-boot";
     theme = "tron-cybrdots";
     steam.enable = true;

@@ -4,8 +4,7 @@
   imports = [ ./desktop.nix ];
 
   services.tlp.enable = lib.mkDefault true;
-  hardware.bluetooth.enable = lib.mkDefault true;
-  hardware.bluetooth.powerOnBoot = lib.mkDefault true;
+  custom.bluetooth.enable = lib.mkDefault true;
 
   # The brightness keys need this
   environment.systemPackages = [ pkgs.brightnessctl ];
