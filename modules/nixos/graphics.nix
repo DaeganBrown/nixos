@@ -28,6 +28,8 @@ in {
         modesetting.enable = true;
         # Cards older than Turing (GTX 16 / RTX 20) need false
         open = lib.mkDefault true;
+        # Keeps video memory across suspend. The open driver manages without
+        powerManagement.enable = lib.mkDefault (!config.hardware.nvidia.open);
       };
     })
   ]);
