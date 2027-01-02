@@ -49,7 +49,7 @@ in {
         };
       };
 
-      animations.enabled = false;
+      animations.enabled = true;
 
       group = {
         col = {
@@ -71,6 +71,18 @@ in {
         };
       };
     };
+
+    # Only workspace changes animate. Speed is in tenths of a second
+    animation = [
+      { leaf = "global"; enabled = false; }
+      {
+        leaf = "workspaces";
+        enabled = true;
+        speed = 2;
+        bezier = "default";
+        style = "slide";
+      }
+    ];
 
     window_rule = map popup [
       "org.pulseaudio.pavucontrol"
