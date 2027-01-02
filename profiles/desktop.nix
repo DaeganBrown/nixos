@@ -12,6 +12,7 @@ in
     locale = on;
     networking = on;
     packages = on;
+    scrub = on;
     tools = on;
     tailscale = on;
     thunar = on;

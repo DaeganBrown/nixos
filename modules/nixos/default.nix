@@ -23,6 +23,7 @@
     ./packages.nix
     ./printing.nix
     ./ruview.nix
+    ./scrub.nix
     ./steam.nix
     ./stylix.nix
     ./supernote.nix
