@@ -1,3 +1,29 @@
+## v1.5.0 - 2027-01-01
+
+### Features
+- sign commits and tags
+- clean old scratch files
+- add firmware updates
+- scrub btrfs monthly
+- collect garbage weekly
+- unify user folders and move screenshots
+- add headless module
+- add archive and hw tools
+- animate workspace changes
+- add screen lock and idle
+
+### Fixes
+- drop GitLab token export
+- keep VRAM across suspend
+- add a polkit agent
+- match the Discord PTB window class
+- fix typos and media JSON
+- remove the stray nixd server
+
+### Refactors
+- removed unused inputs, corrected comment
+
+
 ## v1.4.1 - 2027-01-01
 
 ### Features
